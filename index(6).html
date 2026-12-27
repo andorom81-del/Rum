@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>САКУРА-ДО — храмовая Япония для девятерых</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --ink:#2b2340; --rose:#ff7a9c; --gold:#e8a53c; --violet:#7c4dff; --indigo:#3b2f7e;
+ --bg:#faf6ff; --card:#ffffff; --muted:#8a80a3;
+}
+body{font-family:'Georgia','Times New Roman',serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+h1,h2,h3{font-family:'Georgia',serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+/* ---------- шапка ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #eee2f5}
+.hrow{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:bold;background:linear-gradient(90deg,var(--violet),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px}
+.badge{padding:4px 12px;border-radius:999px;font-size:13px;font-family:Arial,sans-serif}
+.badge.hanami{background:#e3f6e8;color:#1f7a3d}
+.badge.premium{background:#ffe3ee;color:#c2185b}
+.badge.imperial{background:#fff0d6;color:#9c6b00}
+.email-chip{font-size:13px;color:var(--muted);font-family:Arial,sans-serif;display:flex;align-items:center;gap:6px}
+nav{margin-left:auto;display:flex;gap:14px;font-family:Arial,sans-serif;font-size:14px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px}
+nav a:hover{background:#f3e9fb}
+/* ---------- герой ---------- */
+.hero{position:relative;padding:90px 20px 70px;text-align:center;overflow:hidden;background:linear-gradient(135deg,#3b2f7e 0%,#7c4dff 35%,#ff7a9c 70%,#ffb86b 100%);color:#fff}
+.hero h1{font-size:clamp(44px,8vw,84px);letter-spacing:6px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero p{max-width:640px;margin:18px auto 0;font-size:19px;opacity:.95}
+.counters{margin-top:26px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-family:Arial,sans-serif}
+.counter{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:10px 20px;border-radius:999px;font-size:15px}
+.petal{position:absolute;top:-30px;border-radius:60% 40% 60% 40%;opacity:.85;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0deg)}100%{transform:translateY(110vh) rotate(720deg)}}
+.cta{margin-top:30px;display:inline-block;padding:16px 38px;border-radius:999px;border:none;cursor:pointer;font-size:18px;font-weight:bold;font-family:Arial,sans-serif;color:#fff;background:linear-gradient(90deg,var(--rose),var(--gold));box-shadow:0 8px 30px rgba(255,122,156,.5);transition:transform .2s}
+.cta:hover{transform:translateY(-3px)}
+/* ---------- секции ---------- */
+section{padding:60px 0}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.sh h2{font-size:34px}
+.sh .num{font-family:Arial,sans-serif;font-size:14px;background:linear-gradient(90deg,var(--rose),var(--gold));color:#fff;padding:4px 14px;border-radius:999px}
+.lead{color:var(--muted);max-width:760px;margin-bottom:26px;font-size:17px}
+.search{font-family:Arial,sans-serif}
+.search input{width:280px;max-width:90vw;padding:10px 16px;border-radius:999px;border:2px solid #e9dcf6;font-size:15px;outline:none}
+.search input:focus{border-color:var(--rose)}
+/* ---------- карточки мест ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.pcard{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(90,60,140,.12);position:relative;transition:transform .25s}
+.pcard:hover{transform:translateY(-4px)}
+.phead{padding:16px 18px 12px;color:#fff}
+.phead h3{font-size:20px}
+.phead .cat{font-family:Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px;background:rgba(255,255,255,.25);padding:3px 10px;border-radius:999px;display:inline-block;margin-bottom:6px}
+.pbody{padding:14px 18px 18px;display:grid;gap:8px}
+.fld{font-size:14.5px;line-height:1.45}
+.fld b{font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--violet);display:block}
+.fld [contenteditable]{outline:none;border-bottom:1px dashed #d9c8ef;min-height:1.2em;display:inline}
+.fld [contenteditable]:focus{background:#fdf3ff;border-bottom-color:var(--rose)}
+.locked{filter:blur(6px);pointer-events:none;user-select:none}
+.lockcover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.25);z-index:2;font-family:Arial,sans-serif;text-align:center;padding:14px}
+.lockcover .em{font-size:40px}
+.lockcover button{padding:8px 18px;border:none;border-radius:999px;background:linear-gradient(90deg,var(--rose),var(--gold));color:#fff;font-weight:bold;cursor:pointer}
+.hidden{display:none!important}
+/* ---------- планы ---------- */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.plan{border-radius:22px;padding:26px;color:#fff;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.plan h3{font-size:26px;margin-bottom:4px}
+.plan .price{font-family:Arial,sans-serif;font-size:32px;font-weight:bold;margin:8px 0}
+.plan ul{list-style:none;margin:14px 0;font-size:15px;line-height:1.8}
+.plan ul li:before{content:"✓ ";color:#fff}
+.plan .hit{position:absolute;top:-12px;right:16px;background:#fff;color:#c2185b;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;padding:4px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.plan button{width:100%;padding:13px;border:none;border-radius:999px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;cursor:pointer}
+.plan.p0{background:linear-gradient(135deg,#2e7d46,#66bb6a)}
+.plan.p1{background:linear-gradient(135deg,#d81b60,#ff7a9c)}
+.plan.p2{background:linear-gradient(135deg,#8a6d1f,#e8a53c,#c9932e)}
+.plan button{background:#fff}
+.plan button.on{outline:4px solid #fff;background:#2b2340;color:#fff}
+.emailrow{margin:22px 0 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.emailrow input{flex:1;min-width:240px;max-width:420px;padding:14px 18px;border-radius:999px;border:2px solid #e9dcf6;font-size:16px;font-family:Arial,sans-serif;outline:none}
+.emailrow input:focus{border-color:var(--rose)}
+.emailrow button{padding:14px 30px;border:none;border-radius:999px;background:linear-gradient(90deg,var(--rose),var(--gold));color:#fff;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;cursor:pointer}
+.oknote{margin-top:12px;text-align:center;font-family:Arial,sans-serif;color:#1f7a3d;font-weight:bold}
+.demo{margin-top:10px;text-align:center;font-size:13px;color:var(--muted);font-family:Arial,sans-serif}
+/* ---------- калькулятор ---------- */
+.calcbox{background:var(--card);border-radius:24px;box-shadow:0 8px 30px rgba(90,60,140,.14);padding:30px;position:relative}
+.calcgrid{display:grid;grid-template-columns:1fr 340px;gap:34px}
+@media(max-width:820px){.calcgrid{grid-template-columns:1fr}}
+.slider{margin-bottom:18px;font-family:Arial,sans-serif}
+.slider .lab{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.slider .lab b{color:var(--violet)}
+input[type=range]{width:100%;accent-color:var(--rose)}
+.steppers{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.step{font-family:Arial,sans-serif;text-align:center}
+.step .row{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:6px}
+.step button{width:38px;height:38px;border-radius:50%;border:none;background:#f3e9fb;color:var(--violet);font-size:20px;cursor:pointer;font-weight:bold}
+.step .val{font-size:24px;font-weight:bold;min-width:40px}
+.total{font-family:Arial,sans-serif;text-align:center}
+.total .big{font-size:40px;font-weight:bold;background:linear-gradient(90deg,var(--violet),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.total .per{color:var(--muted);margin-top:4px}
+canvas{width:260px;height:260px;display:block;margin:18px auto 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;font-family:Arial,sans-serif;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+.calclock{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.6);backdrop-filter:blur(10px);border-radius:24px;text-align:center;padding:20px;font-family:Arial,sans-serif}
+.calclock .em{font-size:54px;margin-bottom:10px}
+.calclock button{margin-top:14px;padding:12px 28px;border:none;border-radius:999px;background:linear-gradient(90deg,var(--rose),var(--gold));color:#fff;font-weight:bold;cursor:pointer;font-size:16px}
+/* ---------- команда ---------- */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.member{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(90,60,140,.12)}
+.mhead{padding:18px;color:#fff;display:flex;align-items:center;gap:14px}
+.avatar{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;font-family:Arial,sans-serif;flex-shrink:0}
+.mhead h3{font-size:20px}
+.mhead .role{font-family:Arial,sans-serif;font-size:13px;opacity:.9}
+.mbody{padding:14px 18px 18px;display:grid;gap:9px}
+/* ---------- маршрут ---------- */
+.tl{position:relative;margin-left:14px;border-left:4px solid transparent;border-image:linear-gradient(#7c4dff,#ff7a9c,#e8a53c) 1}
+.day{position:relative;padding:0 0 30px 26px}
+.day:before{content:"";position:absolute;left:-13px;top:2px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#ff7a9c,#e8a53c);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.day h3{font-size:20px;margin-bottom:6px}
+.day p{font-size:15.5px;line-height:1.55;color:#4a4160}
+/* ---------- чек-лист ---------- */
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;font-family:Arial,sans-serif}
+.checks label{display:flex;gap:10px;align-items:center;background:#fff;padding:12px 16px;border-radius:14px;cursor:pointer;box-shadow:0 3px 12px rgba(90,60,140,.08);font-size:15px}
+.checks input{accent-color:var(--rose);width:18px;height:18px}
+.checks input:checked + span{color:var(--muted);text-decoration:line-through}
+footer{background:#2b2340;color:#cabfe4;padding:40px 20px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.7}
+.g0{background:linear-gradient(135deg,#e91e63,#ff7a9c)}.g1{background:linear-gradient(135deg,#7c4dff,#b388ff)}
+.g2{background:linear-gradient(135deg,#e8a53c,#ffd180)}.g3{background:linear-gradient(135deg,#00897b,#4db6ac)}
+.g4{background:linear-gradient(135deg,#3b2f7e,#7e57c2)}.g5{background:linear-gradient(135deg,#d84315,#ff8a65)}
+.g6{background:linear-gradient(135deg,#1e88e5,#64b5f6)}.g7{background:linear-gradient(135deg,#6a1b9a,#ce93d8)}
+.g8{background:linear-gradient(135deg,#2e7d46,#81c784)}.g9{background:linear-gradient(135deg,#5d4037,#a1887f)}
+.g10{background:linear-gradient(135deg,#c62828,#ef9a9a)}.g11{background:linear-gradient(135deg,#00695c,#80cbc4)}
+
+/* ---------- аккаунты ---------- */
+.authwrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.authwrap{grid-template-columns:1fr}}
+.authbox{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 6px 24px rgba(90,60,140,.12)}
+.authbox h3{font-size:20px;margin-bottom:6px}
+.authbox .sub{font-size:13.5px;color:var(--muted);font-family:Arial,sans-serif;margin-bottom:14px}
+.authbox input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid #e9dcf6;margin-bottom:10px;font-family:Arial,sans-serif;font-size:15px;outline:none}
+.authbox input:focus{border-color:var(--rose)}
+.authbox button{width:100%;padding:13px;border:none;border-radius:999px;background:linear-gradient(90deg,var(--rose),var(--gold));color:#fff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;cursor:pointer}
+.authmsg{margin-top:10px;font-size:13.5px;font-family:Arial,sans-serif;min-height:20px}
+.authmsg.err{color:#c2185b}.authmsg.ok{color:#1f7a3d}
+.whoami{background:linear-gradient(135deg,#efe7fb,#fdeef5);border-radius:20px;padding:22px;box-shadow:0 6px 24px rgba(90,60,140,.1);font-family:Arial,sans-serif}
+.whoami .mail{font-size:20px;font-weight:bold;color:var(--indigo);word-break:break-all}
+.whoami .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.whoami button{padding:10px 20px;border:none;border-radius:999px;cursor:pointer;font-family:Arial,sans-serif;font-weight:bold;font-size:14px}
+.btn-ghost{background:#fff;color:var(--indigo);border:2px solid #e9dcf6!important}
+/* ---------- планы ---------- */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:960px){.plans{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+.plan{border-radius:20px;padding:20px;color:#fff;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.plan h3{font-size:21px}
+.plan .price{font-family:Arial,sans-serif;font-size:26px;font-weight:bold;margin:6px 0}
+.plan ul{list-style:none;margin:10px 0;font-size:13.5px;line-height:1.65}
+.plan ul li:before{content:"✓ "}
+.plan .hit{position:absolute;top:-10px;right:12px;background:#fff;color:#c2185b;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;padding:3px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.plan button{margin-top:auto;padding:12px;border:none;border-radius:999px;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;cursor:pointer;background:#fff;color:#2b2340}
+.plan button.on{background:#2b2340;color:#fff;outline:3px solid #fff}
+.plan.p0{background:linear-gradient(135deg,#2e7d46,#66bb6a)}
+.plan.p1{background:linear-gradient(135deg,#d81b60,#ff7a9c)}
+.plan.p2{background:linear-gradient(135deg,#8a6d1f,#e8a53c,#c9932e)}
+.plan.p3{background:linear-gradient(135deg,#1a1440,#4a2c8f,#8b1e5b);border:2px solid var(--gold)}
+.plannote{margin-top:14px;text-align:center;font-family:Arial,sans-serif;font-size:13.5px;color:var(--muted)}
+/* ---------- погода ---------- */
+.wxbox{background:var(--card);border-radius:20px;box-shadow:0 6px 24px rgba(90,60,140,.12);padding:24px}
+.wxbox .dateline{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:Arial,sans-serif;margin-bottom:14px}
+.wxbox input[type=date]{padding:10px 14px;border-radius:12px;border:2px solid #e9dcf6;font-family:Arial,sans-serif;font-size:15px}
+.wxbox input[type=date]:focus{border-color:var(--rose)}
+.wxgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.wxgrid{grid-template-columns:1fr}}
+.wxtemp{font-size:30px;font-weight:bold;background:linear-gradient(90deg,var(--violet),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wxinfo{font-size:15.5px;line-height:1.6;color:#4a4160}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#f6ecff;color:#5b3a8e;font-family:Arial,sans-serif;font-size:13px;padding:6px 12px;border-radius:999px}
+.chip b{color:var(--rose)}
+/* ---------- точки света ---------- */
+.suncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.suncard{background:linear-gradient(160deg,#241b4d,#3a2468);color:#fff;border-radius:16px;padding:14px 16px;font-family:Arial,sans-serif}
+.suncard h4{font-size:15.5px;margin-bottom:2px}
+.suncard .reg{font-size:12px;opacity:.75;margin-bottom:8px}
+.sunrow{display:flex;gap:8px;flex-wrap:wrap}
+.sunrow span{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;font-size:12.5px}
+.suntip{font-size:12.5px;opacity:.85;margin-top:8px;line-height:1.5}
+.suncount{font-family:Arial,sans-serif;color:var(--muted);margin-bottom:16px}
+/* ---------- паспорт ---------- */
+.passport{background:linear-gradient(135deg,#3b2f7e,#7c4dff);border-radius:24px;padding:26px;color:#fff;box-shadow:0 12px 36px rgba(59,47,126,.4)}
+.passport h3{font-size:22px}
+.passport .plvl{font-family:Arial,sans-serif;font-size:15px;margin:6px 0 14px}
+.stampgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.stamp{font-family:Arial,sans-serif;font-size:12px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.12);cursor:pointer;transition:.2s;text-align:center;line-height:1.3}
+.stamp.on{background:radial-gradient(circle,#ffd54f,#e8a53c);color:#4a2c00;font-weight:bold;transform:scale(1.05)}
+.stamp:hover{transform:scale(1.06)}
+.passlvls{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;font-family:Arial,sans-serif;font-size:12.5px}
+.passlvls span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px}
+.passlvls span.cur{background:#ffd54f;color:#4a2c00;font-weight:bold}
+/* ---------- рулетка ---------- */
+.wheelwrap{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:center}
+@media(max-width:760px){.wheelwrap{grid-template-columns:1fr}}
+#wheel{width:340px;height:340px;display:block;margin:0 auto}
+.wheelbtn{padding:14px 34px;border:none;border-radius:999px;background:linear-gradient(90deg,var(--rose),var(--gold));color:#fff;font-family:Arial,sans-serif;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 8px 26px rgba(255,122,156,.4)}
+.wheelres{font-family:Arial,sans-serif;margin-top:14px}
+.wheelres .big{font-size:20px;font-weight:bold;color:var(--indigo);margin:8px 0}
+.wheelhist{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.7}
+/* ---------- отсчёт ---------- */
+.countbox{background:linear-gradient(135deg,#1a1440,#4a2c8f);border-radius:24px;padding:30px;color:#fff;text-align:center;box-shadow:0 12px 36px rgba(26,20,64,.4)}
+.countbox .lab{font-family:Arial,sans-serif;font-size:14px;opacity:.85;margin-bottom:14px}
+.digits{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.dig{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 18px;min-width:84px}
+.dig .n{font-family:Arial,sans-serif;font-size:34px;font-weight:bold}
+.dig .t{font-family:Arial,sans-serif;font-size:12px;opacity:.8;margin-top:4px}
+.countbox input{margin-top:18px;padding:12px 16px;border-radius:12px;border:none;font-family:Arial,sans-serif;font-size:15px}
+.countgone{font-family:Arial,sans-serif;font-size:22px;font-weight:bold;margin-top:14px}
+/* ---------- аура ---------- */
+.aurabox{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 6px 24px rgba(90,60,140,.12)}
+.aurabox .curmode{font-size:20px;font-weight:bold;margin-bottom:6px}
+.aurabox p{font-size:14.5px;color:var(--muted);margin-bottom:14px}
+.aurabtns{display:flex;gap:10px;flex-wrap:wrap}
+.aurabtns button{padding:11px 20px;border:2px solid #e9dcf6;border-radius:999px;background:#fff;font-family:Arial,sans-serif;font-size:14px;cursor:pointer;transition:.25s}
+.aurabtns button.night{background:#241b4d;color:#efe8ff;border-color:#241b4d}
+.aurabtns button.dawn{background:#ffe4ec;color:#a02c54;border-color:#f3b8cd}
+.aurabtns button.day{background:#fffdf7;color:#2b2340}
+.aurabtns button.dusk{background:#ffedd0;color:#8a5a12;border-color:#e8a53c}
+.aurabtns button.on{outline:3px solid var(--rose)}
+/* ---------- фичи-секции ---------- */
+.fungrid{display:grid;gap:26px}
+.funh{font-size:22px;margin-bottom:4px}
+.funsub{font-size:14px;color:var(--muted);margin-bottom:14px;font-family:Arial,sans-serif}
+.badge.turbo{background:#fff3c4;color:#8a6d1f}
+/* ---------- блокировка секций ---------- */
+.secwrap{position:relative}
+.locksec{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.55);backdrop-filter:blur(9px);border-radius:24px;text-align:center;padding:20px;font-family:Arial,sans-serif}
+.locksec .em{font-size:52px;margin-bottom:8px}
+.locksec b{color:var(--indigo)}
+.locksec button{margin-top:14px;padding:11px 26px;border:none;border-radius:999px;background:linear-gradient(90deg,var(--rose),var(--gold));color:#fff;font-weight:bold;cursor:pointer}
+
+
+.capbox{border:2px dashed #e59ab8;background:#fff5f8;border-radius:14px;padding:12px;margin-top:10px}
+.capq{font-weight:700;margin-bottom:8px;font-size:15px}
+.capbox input[type=text]{width:100%}
+.caphr{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;cursor:pointer}
+.devbar{background:#1f3d2b;color:#d9f2e3;padding:10px 16px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.devbar button{background:#2f5c43;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.devbtn{background:#40263a;color:#ffe8f1;border:1px solid #7c4d68;border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer;margin-top:8px}
+.devbtn:hover{background:#5a3550}
+.omibox{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.omikanji{font-size:56px;font-weight:700;background:#fff5f8;border:3px solid #e59ab8;border-radius:18px;width:96px;height:96px;display:flex;align-items:center;justify-content:center;color:#d9354a;flex-shrink:0}
+.omivish{font-size:14px;color:#8a5f74;margin-top:4px}
+.omihist{font-size:13px;color:#8a5f74;margin-top:10px}
+.senpick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.senchip{border:1.5px solid #d9354a;color:#d9354a;background:#fff;border-radius:20px;padding:6px 14px;font-size:13px;cursor:pointer}
+.senchip:hover{background:#fff0f3}
+.senspeed{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.needle-wrap{width:120px;height:70px;position:relative;overflow:hidden;border-radius:120px 120px 0 0;background:#fff7fa;border:3px solid #f3d7e4;flex-shrink:0}
+.needle{position:absolute;left:50%;margin-left:-2px;bottom:6px;width:4px;height:54px;background:#d9354a;border-radius:2px;transform-origin:50% 100%;transform:rotate(-120deg)}
+.needlepin{position:absolute;left:50%;margin-left:-5px;bottom:1px;width:10px;height:10px;background:#40263a;border-radius:50%}
+.senbar{height:10px;background:#f6e3ea;border-radius:6px;margin-top:10px;overflow:hidden}
+.senbar>div{height:100%;width:0;background:linear-gradient(90deg,#d9354a,#e8a53c);border-radius:6px;transition:width .1s linear}
+.senbar.wide{flex:1}
+.wheelbtn.small{font-size:13px;padding:6px 14px}
+.phrrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f6e3ea}
+.phrrow:last-child{border-bottom:0}
+.phrrow .jp{font-size:17px;font-weight:700}
+.phrrow .tr{font-size:13px;color:#8a5f74}
+.phrrow .ru{font-size:14px;margin-top:2px}
+.phpro{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.phcnt{font-size:14px;font-weight:700;color:#d9354a}
+.phgrid{display:flex;flex-wrap:wrap;gap:8px}
+.phchip{border:1.5px solid #e59ab8;background:#fff;border-radius:20px;padding:7px 14px;font-size:13px;cursor:pointer}
+.phchip.done{background:#2b7a4b;color:#fff;border-color:#2b7a4b}
+.phtrophy{margin-top:12px;font-size:16px;font-weight:700;color:#c96f0f;background:#fff8e8;border:2px solid #e8a53c;border-radius:12px;padding:10px 14px}
+.matgrid{display:flex;flex-direction:column;gap:8px}
+.matrow{display:flex;gap:14px;background:#fff;border:1px solid #f6e3ea;border-radius:12px;padding:10px 14px}
+.matrow b{min-width:84px;color:#d9354a}
+.matrow .mn{font-weight:700;font-size:14px}
+.matrow .md{font-size:13px;color:#8a5f74;margin-top:2px}
+.wallrate{font-size:14px;margin-bottom:10px}
+.wallrate input{width:90px;padding:6px 10px;border:1.5px solid #f3d7e4;border-radius:10px}
+.wallrow{display:flex;gap:10px;align-items:center}
+.wallrow input{flex:1;min-width:120px;padding:10px 14px;border:1.5px solid #f3d7e4;border-radius:12px}
+.wallsign{font-size:20px;color:#d9354a}
+.quickbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+[contenteditable]{outline:none}
+[contenteditable]:focus,[contenteditable]:hover{box-shadow:0 0 0 2px #e59ab8 inset;border-radius:4px}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+ <span class="logo">SAKURA-DO 🌸</span>
+ <span id="badge" class="badge hanami">План: Ханами</span>
+ <span id="emailchip" class="email-chip hidden">✉ <span id="emailshort"></span></span>
+ <nav><a href="#auth">Аккаунт</a><a href="#plans">Планы</a><a href="#places">Места</a><a href="#weather">Погода</a><a href="#sunsets">Точки света</a><a href="#fun">Фичи</a><a href="#team">Команда</a><a href="#route">Маршрут</a></nav>
+</div></header>
+
+<div class="hero" id="petalfield">
+ <h1>САКУРА-ДО</h1>
+ <p>Храмовая Япония для девятерых: Токио, Камакура, Фудзи, Киото, Нара, Осака, Хаконэ и Никко — с аккаунтами, планами и фичами, о которых рассказывают друзьям.</p>
+ <div class="counters">
+  <span class="counter">48 мест Японии</span><span class="counter">9 путешественников</span><span class="counter">104 точки света</span><span class="counter">10 скрытых фич</span>
+ </div>
+ <button class="cta" onclick="document.getElementById('auth').scrollIntoView({behavior:'smooth'})">Создать аккаунт и выбрать план</button>
+</div>
+
+<div class="wrap">
+<section id="auth">
+ <div class="sh"><span class="num">01</span><h2>Аккаунт</h2></div>
+ <p class="lead">Настоящая почта и пароль — без них план не переключить. Подписка, правки мест и все отметки хранятся за аккаунтом: вышли — гостевая версия, вошли — всё своё вернулось.</p>
+ <div id="authout" class="hidden">
+  <div class="whoami">
+   <div class="mail" id="whoEmail"></div>
+   <div class="sub" style="font-size:13.5px;color:#6b5e8a;margin-top:4px" id="whoPlan"></div>
+   <div class="row"><button class="btn-ghost" onclick="logout()">Выйти из аккаунта</button><button class="btn-ghost" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">Сменить план</button></div>
+  </div>
+ </div>
+ <div id="authin" class="authwrap">
+  <div class="authbox">
+   <h3>Регистрация</h3>
+   <div class="sub">Почта должна быть настоящей: формат имя@домен.зона. Пароль от 6 символов.</div>
+   <input id="rmail" type="email" placeholder="ваша@почта.ru" autocomplete="email">
+   <input id="rpass" type="password" placeholder="Пароль (от 6 символов)" autocomplete="new-password">
+   <input id="rpass2" type="password" placeholder="Повторите пароль" autocomplete="new-password">
+   <div class="capbox">
+    <div class="capq" id="capqr">Сколько будет…</div>
+    <input id="rcap" type="text" inputmode="numeric" placeholder="Ответ цифрами">
+    <label class="caphr"><input type="checkbox" id="rhuman"> Я не робот — я путник 🌸</label>
+    <input type="text" id="rhoney" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+   </div>
+   <button onclick="register()">Создать аккаунт</button>
+   <div id="rmsg" class="authmsg"></div>
+  </div>
+  <div class="authbox">
+   <h3>Вход</h3>
+   <div class="sub">Уже есть аккаунт? Почта и пароль те же.</div>
+   <input id="lmail" type="email" placeholder="ваша@почта.ru" autocomplete="email">
+   <input id="lpass" type="password" placeholder="Пароль" autocomplete="current-password">
+   <div class="capbox">
+    <div class="capq" id="capql">Сколько будет…</div>
+    <input id="lcap" type="text" inputmode="numeric" placeholder="Ответ цифрами">
+    <label class="caphr"><input type="checkbox" id="lhuman"> Я не робот — я путник 🌸</label>
+    <input type="text" id="lhoney" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+   </div>
+   <button onclick="login()">Войти</button>
+   <div id="lmsg" class="authmsg"></div>
+  </div>
+ </div>
+</section>
+
+<section id="plans">
+ <div class="sh"><span class="num">02</span><h2>Планы подписки</h2></div>
+ <p class="lead">Четыре уровня паломничества. План переключается только после входа в аккаунт — так подписка точно сохраняется за вами.</p>
+ <div class="plans" id="plangrid"></div>
+ <div class="plannote" id="plannote"></div>
+</section>
+
+<section id="places">
+ <div class="sh"><span class="num">03</span><h2>Каталог: 48 мест Японии</h2><div class="search"><input id="q" placeholder="Поиск: фудзи, онсэн, сумо…"></div></div>
+ <p class="lead">Святыни, сады, замки, рынки, раритеты — разнообразная Япония от Токио до Окинавы. У каждого места восемь подробных полей, редактируемых прямо на карточке.</p>
+ <div class="grid" id="placesgrid"></div>
+</section>
+
+<section id="weather"><div class="secwrap" id="wxwrap">
+ <div class="sh"><span class="num">04</span><h2>Погодный помощник</h2></div>
+ <p class="lead">Введите дату вылета — сайт сам определит месяц, погоду и соберёт список вещей за вас.</p>
+ <div class="wxbox" id="wxbox">
+  <div class="dateline">
+   <label style="font-family:Arial;font-size:14px">Когда летим: <input type="date" id="wxdate" onchange="renderWeather()"></label>
+   <span id="wxdays" class="chip"></span>
+  </div>
+  <div class="wxgrid">
+   <div><div class="wxtemp" id="wxtemp"></div><div class="wxinfo" id="wxinfo"></div></div>
+   <div><b style="font-family:Arial">Что взять:</b><div class="chips" id="wxchips"></div></div>
+  </div>
+ </div>
+ <div class="locksec hidden" id="wxlock"><div class="em">🌡️</div><div>Погодный помощник открывается на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+</div></section>
+
+<section id="sunsets"><div class="secwrap" id="sunwrap">
+ <div class="sh"><span class="num">05</span><h2>104 точки рассвета и заката</h2></div>
+ <p class="suncount">52 локации от Хоккайдо до Окинавы × два часа силы: рассвет и закат. Время ориентировочное — точные часы зависят от месяца.</p>
+ <div class="suncards" id="sungrid"></div>
+ <div class="locksec hidden" id="sunlock"><div class="em">🌅</div><div>104 точки света открываются на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+</div></section>
+
+<section id="fun">
+ <div class="sh"><span class="num">06</span><h2>Десять фич, о которых рассказывают друзьям</h2></div>
+ <p class="lead">Только на Турбо — и только для тех, кто устал от обычных сайтов.</p>
+ <div class="fungrid">
+  <div class="secwrap" id="passwrap">
+   <div class="funh">🗾 Цифровой паспорт гинся</div>
+   <div class="funsub">Отмечайте посещённые места — паспорт растёт вместе с вами: от Новичка до Сёгуна.</div>
+   <div class="passport">
+    <div class="plvl" id="passlvl"></div>
+    <div class="stampgrid" id="stampgrid"></div>
+    <div class="passlvls" id="passlvls"></div>
+   </div>
+   <div class="locksec hidden" id="passlock"><div class="em">🗾</div><div>Цифровой паспорт доступен на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+  </div>
+  <div class="secwrap" id="wheelwrap">
+   <div class="funh">🎡 Рулетка Судьбы</div>
+   <div class="funsub">Не можете выбрать вечер? Крутите барабан — Япония решит за вас.</div>
+   <div class="wheelwrap">
+    <canvas id="wheel" width="340" height="340"></canvas>
+    <div>
+     <button class="wheelbtn" onclick="spinWheel()">Крутить Судьбу</button>
+     <div class="wheelres"><div class="big" id="wheelres">Крутаните барабан</div><div class="wheelhist" id="wheelhist"></div></div>
+    </div>
+   </div>
+   <div class="locksec hidden" id="wheellock"><div class="em">🎡</div><div>Рулетка Судьбы доступна на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+  </div>
+  <div class="secwrap" id="cdwrap">
+   <div class="funh">⏳ Живой отсчёт до вылета</div>
+   <div class="funsub">Секунды тают на глазах — мотивация собирать чемодан гарантирована.</div>
+   <div class="countbox">
+    <div class="lab" id="cddate"></div>
+    <div class="digits" id="cddigits"></div>
+    <input type="datetime-local" id="cdinput" onchange="setDepart()">
+    <div class="countgone hidden" id="cdgone">🛫 Пути открыты — вы уже в пути!</div>
+   </div>
+   <div class="locksec hidden" id="cdlock"><div class="em">⏳</div><div>Отсчёт до вылета доступен на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+  </div>
+  <div class="secwrap" id="aurawrap">
+   <div class="funh">🎨 Живая аура сайта</div>
+   <div class="funsub">Сайт меняет настроение вместе со временем суток: ночная Акихабара, розовый рассвет, дневной свет и янтарный закат. Наведите — и он живой.</div>
+   <div class="aurabox">
+    <div class="curmode" id="auramode"></div>
+    <p>Аура обновляется сама по часам вашего устройства. Кнопки — репетиция: посмотрите любое настроение заранее.</p>
+    <div class="aurabtns" id="aurabtns"></div>
+   </div>
+   <div class="locksec hidden" id="auralock"><div class="em">🎨</div><div>Живая аура доступна на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+  </div>
+ </div>
+
+  <div class="secwrap" id="omiwrap">
+   <div class="funh">🎴 Омикудзи — предсказание дня</div>
+   <div class="funsub">Храмовое гадание: тяните жребий — от Дай-кити до Кё — и совет на день в придачу.</div>
+   <div class="funbox">
+    <div class="omibox"><div class="omikanji" id="omikanji">?</div><div><b id="ominame">Тяните жребий</b><div id="omivish" class="omivish">Нажмите кнопку — и храм ответит.</div></div></div>
+    <button class="wheelbtn" onclick="drawOmikuji()">Тянуть жребий</button>
+    <div class="omihist" id="omihist"></div>
+   </div>
+   <div class="locksec hidden" id="omilock"><div class="em">🎴</div><div>Омикудзи доступно на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+  </div>
+  <div class="secwrap" id="senswrap">
+   <div class="funh">🚄 Симулятор синкансэна</div>
+   <div class="funsub">Пять настоящих маршрутов: стрелка разгоняется до боевых 285–320 км/ч, километры и время тают на глазах.</div>
+   <div class="funbox">
+    <div class="senpick" id="senpick"></div>
+    <div class="senspeed">
+     <div class="needle-wrap"><div class="needle" id="senneedle"></div><div class="needlepin"></div></div>
+     <div><div class="big" id="senspeedv">0 км/ч</div><div id="seninfo" class="omivish">Выберите маршрут — и поезд тронется</div><div class="senbar"><div id="senfill"></div></div></div>
+    </div>
+   </div>
+   <div class="locksec hidden" id="senslock"><div class="em">🚄</div><div>Симулятор синкансэна доступен на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+  </div>
+  <div class="secwrap" id="phrwrap">
+   <div class="funh">🗣️ Говорящий разговорник</div>
+   <div class="funsub">12 живых фраз: нажмите «Сказать» — сайт произнесёт их вслух по-японски.</div>
+   <div class="funbox"><div class="phrlist" id="phrlist"></div></div>
+   <div class="locksec hidden" id="phrlock"><div class="em">🗣️</div><div>Разговорник доступен на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+  </div>
+  <div class="secwrap" id="photowrap">
+   <div class="funh">📸 Фотомарафон «12 кадров Японии»</div>
+   <div class="funsub">12 заданий для камеры. Прогресс сохраняется за аккаунтом, за все 12 — кубок.</div>
+   <div class="funbox">
+    <div class="phpro"><div class="senbar wide"><div id="phfill"></div></div><span class="phcnt" id="phcnt">0/12</span></div>
+    <div class="phgrid" id="phgrid"></div>
+    <div class="phtrophy hidden" id="phtrophy">🏆 Кубок «12 кадров Японии» ваш!</div>
+   </div>
+   <div class="locksec hidden" id="photolock"><div class="em">📸</div><div>Фотомарафон доступен на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+  </div>
+  <div class="secwrap" id="matwrap">
+   <div class="funh">🏮 Календарь мацури на год</div>
+   <div class="funsub">12 месяцев с настоящими праздниками — стройте поездку под них.</div>
+   <div class="funbox"><div class="matgrid" id="matgrid"></div></div>
+   <div class="locksec hidden" id="matlock"><div class="em">🏮</div><div>Календарь мацури доступен на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+  </div>
+  <div class="secwrap" id="walwrap">
+   <div class="funh">💴 Кошелёк путешественника</div>
+   <div class="funsub">Иены и рубли в обе стороны. Курс впишите свой — у каждого банка он свой.</div>
+   <div class="funbox">
+    <div class="wallrate">Курс (₽ за ¥): <input id="wrate" type="number" step="0.01" value="0.65" oninput="saveRate();cnvWallet('y')"></div>
+    <div class="wallrow"><input id="wyen" type="number" placeholder="йены" oninput="cnvWallet('y')"><span class="wallsign">⇄</span><input id="wrub" type="number" placeholder="рубли" oninput="cnvWallet('r')"></div>
+    <div class="quickbtns"><button class="senchip" onclick="setW(1000)">1 000 ¥</button><button class="senchip" onclick="setW(5000)">5 000 ¥</button><button class="senchip" onclick="setW(10000)">10 000 ¥</button><button class="senchip" onclick="setW(30000)">30 000 ¥</button><button class="senchip" onclick="setW(50000)">50 000 ¥</button></div>
+   </div>
+   <div class="locksec hidden" id="wallock"><div class="em">💴</div><div>Кошелёк доступен на плане <b>Турбо</b></div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+  </div>
+ </section>
+
+<section id="calc"><div class="secwrap" id="calcwrap">
+ <div class="sh"><span class="num">07</span><h2>Калькулятор бюджета</h2></div>
+ <div class="calcbox">
+  <div class="calcgrid">
+   <div>
+    <div class="steppers">
+     <div class="step"><div class="lab" style="font-size:14px">Путешественники</div><div class="row"><button onclick="stepper('people',-1)">−</button><span class="val" id="vpeople"></span><button onclick="stepper('people',1)">+</button></div></div>
+     <div class="step"><div class="lab" style="font-size:14px">Ночи</div><div class="row"><button onclick="stepper('nights',-1)">−</button><span class="val" id="vnights"></span><button onclick="stepper('nights',1)">+</button></div></div>
+     <div class="step"><div class="lab" style="font-size:14px">Месяцев подписки</div><div class="row"><button onclick="stepper('months',-1)">−</button><span class="val" id="vmonths"></span><button onclick="stepper('months',1)">+</button></div></div>
+    </div>
+    <div class="slider"><div class="lab"><b>Перелёт, ₽ с человека</b><span id="lflights"></span></div><input type="range" id="flights" min="10000" max="200000" step="1000" oninput="calcNow()"></div>
+    <div class="slider"><div class="lab"><b>Отель, ₽ за номер за ночь</b><span id="lhotel"></span></div><input type="range" id="hotel" min="3000" max="80000" step="500" oninput="calcNow()"></div>
+    <div class="slider"><div class="lab"><b>Еда, ₽ в день на человека</b><span id="lfood"></span></div><input type="range" id="food" min="1000" max="20000" step="100" oninput="calcNow()"></div>
+    <div class="slider"><div class="lab"><b>Транспорт, ₽ в день на человека</b><span id="ltransport"></span></div><input type="range" id="transport" min="500" max="15000" step="100" oninput="calcNow()"></div>
+    <div class="slider"><div class="lab"><b>Впечатления, ₽ на человека</b><span id="lextras"></span></div><input type="range" id="extras" min="0" max="100000" step="500" oninput="calcNow()"></div>
+   </div>
+   <div class="total">
+    <div class="big" id="total"></div>
+    <div class="per" id="perperson"></div>
+    <canvas id="ring" width="260" height="260"></canvas>
+    <div class="legend" id="legend"></div>
+   </div>
+  </div>
+  <div class="calclock hidden" id="calclock"><div class="em">🔒</div><div><b>Калькулятор — привилегия Империала и Турбо</b><br>Подключите Империал за 600 ₽/мес или Турбо за 1000 ₽/мес</div><button onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">К планам</button></div>
+ </div>
+</div></section>
+
+<section id="team">
+ <div class="sh"><span class="num">08</span><h2>Команда: девятеро</h2></div>
+ <p class="lead">Тотально подробно о каждом: девять полей на человека. Все поля правятся прямо на карточке — правки сохраняются за аккаунтом.</p>
+ <div class="team" id="teamgrid"></div>
+ <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+  <button class="btn-ghost" style="padding:11px 22px;border-radius:999px;border:2px solid #e9dcf6;background:#fff;font-family:Arial;cursor:pointer" onclick="resetTeam()">Вернуть образцовые профили</button>
+  <button class="btn-ghost" style="padding:11px 22px;border-radius:999px;border:2px solid #e9dcf6;background:#fff;font-family:Arial;cursor:pointer" onclick="resetPlaces()">Вернуть тексты мест</button>
+ </div>
+</section>
+
+<section id="route">
+ <div class="sh"><span class="num">09</span><h2>Маршрут: 7 дней</h2></div>
+ <div class="tl" id="routebox"></div>
+</section>
+
+<section id="check">
+ <div class="sh"><span class="num">10</span><h2>Чек-лист сборов</h2></div>
+ <div class="checks" id="checksbox"></div>
+</section>
+</div>
+
+<div id="devbar" class="devbar hidden">🔧 Режим разработчика активен: имена мест, поля и названия команды можно менять прямо на странице. <button onclick="devOff()">Выключить</button></div>
+<footer>
+ САКУРА-ДО 🌸 — маршрут мечты для девятерых.<br>
+ Демо-версия: подписка не списывает деньги, страницы не продаются. Аккаунты и подписки хранятся в браузере вашего устройства: настоящее письмо-подтверждение и общая база пользователей требуют сервера (Firebase).<br>
+ 104 точки света, погодный помощник и все фичи — на плане Турбо.<br>
+ <button class="devbtn" onclick="askDev()">🔧 Режим разработчика</button> Время рассветов и закатов ориентировочное.
+</footer>
+
+<script>
+const FIELDS=[["city","Город"],["what","Что это"],["hours","Часы работы"],["price","Цена"],["time","Времени на визит"],["transport","Как добраться"],["best","Лучшее время"],["tip","Совет"]];
+// [name, grad, city, what, hours, price, time, transport, best, tip, cat]
+const S=[
+["Сэнсо-дзи",0,"Токио","Древнейший храм Токио: врата Каминаримон и торговая улица Накамисэ","Круглосуточно, территория свободна","Бесплатно","1,5 часа","Метро Asakusa","Раннее утро до толп","Загадайте желание у большого благовонного котла","great"],
+["Мэйдзи-дзингу",4,"Токио","Святилище в рукотворном лесу из 100 000 деревьев","6:00–18:00 (сезонно)","Бесплатно","2 часа","Станция Harajuku","Рассвет: можно попасть на свадебную процессию","Пройдите аллею торий неспеша — это медитация","great"],
+["Токийская башня",0,"Токио","Оранжевая башня-икона с видом на мегаполис","9:00–23:00","От 1 500 йен","1,5 часа","Метро Onarimon","Закат","Смотрите также с пояса: смотровая Main Deck на 150 м","great"],
+["Кроссинг Сибуя",4,"Токио","Самый знаменитый переход мира","Круглосуточно","Бесплатно","30 минут","Метро Shibuya","Вечер с огнями","Снимайте с Mag's Park на втором этаже Shibuya 109","great"],
+["Парк Уэно",10,"Токио","Музеи, храмы и зоопарк с пандами","Круглосуточно (парк)","Бесплатно","3 часа","Станция Ueno","Весна: сакура цветёт раньше всего города","Музеи закрываются раньше парка — стройте день от них","great"],
+["Котоку-ин",8,"Камакура","Бронзовый Будда XIII века под открытым небом","8:00–17:30","300 йен","1 час","Поезд Enoden до Hase","Утро","За 20 йен можно войти внутрь статуи","great"],
+["Хасэ-дэра",8,"Камакура","Храм Каннон с видом на океан","8:00–17:00","400 йен","2 часа","Enoden до Hase","Закат над заливом","Поднимитесь на смотровую: вид на залив Сагами","great"],
+["Пагода Тюрейто",11,"Фудзиёсида","Пятиэтажная пагода с Фудзи на фоне","Круглосуточно","Бесплатно","1,5 часа (около 400 ступеней)","Поезд до Shimoyoshida + 15 мин пешком","Рассвет или закат","Поднимайтесь к рассвету: розовая Фудзи стоит подъёма","great"],
+["Озеро Кавагути",11,"Фудзи","Лучший вид на Фудзи с воды","Круглосуточно","Прогулка на кораблике от 1 200 йен","3 часа","Автобус из Синдзюку около 2 часов","Рассвет: отражение Фудзи в воде","Чистое отражение бывает на рассвете в тихую погоду","great"],
+["Фусми Инари",1,"Киото","Десять тысяч алых торий в гору","Круглосуточно","Бесплатно","3 часа на полный подъём","JR до Inari","Рассвет или сумерки","Не разворачивайтесь у первых торий: через 20 минут вверх пусто","great"],
+["Кинкаку-дзи",2,"Киото","Золотой павильон над зеркальным прудом","9:00–17:00","500 йен","1 час","Автобус 101/205","Утро в солнце","Золотая облицовка сияет именно при солнце","great"],
+["Киёмидзу-дэра",1,"Киото","Храм на высоких сваях над обрывом","6:00–18:00","500 йен","2 часа","Автобус до Kiyomizu-michi","Закат","Спуститесь к водопаду Отова и выпейте из него","great"],
+["Гинкаку-дзи",5,"Киото","Серебряный павильон и песочный сад","8:30–17:00","500 йен","1,5 часа","Автобус 5","Утро","От храма начинается Философская дорога","great"],
+["Рёан-дзи",6,"Киото","Дзен-сад из 15 камней на белом гравии","8:00–17:00","600 йен","1 час","Автобус 59","Утро до групп","Попробуйте увидеть все 15 камней сразу — не выйдет","great"],
+["Арасияма",8,"Киото","Бамбуковая роща и мост Тогэцу-кё","Круглосуточно","Бесплатно","3 часа","JR до Saga-Arashiyama","Раннее утро","Слушайте в роще, как шелестит бамбук","great"],
+["Нидзё-дзё",4,"Киото","Сёгунский дворец с «соловьиными» полами","8:45–16:10","1 300 йен","2 часа","Метро Nijojo-mae","Утро","Идите по коридорам тихо: полы «поют» под шагами","great"],
+["Тэнрю-дзи",3,"Киото","Храм-сад мирового наследия с видом на горы","8:30–17:00","800 йен","1,5 часа","JR Saga-Arashiyama","Утро","Сад не менялся 700 лет: пруд отражает Арасияму","great"],
+["Тодай-дзи",7,"Нара","Гигантский Будда в величайшем деревянном зале мира","7:30–17:30","800 йен","2 часа","JR/Kintetsu до Nara","Утро","Колонна с отверстием: пролезть — «просветлеть»","great"],
+["Касуга Тайся",6,"Нара","Тысячи каменных и бронзовых фонарей в лесу","6:00–18:00","Бесплатно (внутренняя часть 500 йен)","1,5 часа","Автобус до Kasuga Taisha","Сумерки: зажигаются фонари","В сумерках фонари зажигают — красивейший час","great"],
+["Парк Нара",8,"Нара","1200 ручных оленей по всему парку","Круглосуточно","Бесплатно","3 часа","Пешком от станции Nara","Утро: олени смирнее","Крекеры сиками покупайте у продавцов — олени помнят, кто покупает","great"],
+["Тосёгу",9,"Никко","Золото и резьба мавзолея сёгунов","8:00–17:00","От 1 300 йен","4 часа","Поезд Tobu из Асакусы около 2 часов","Осень: красные клёны","Езжайте к утру: группы доезжают к полудню","great"],
+["Замок Осаки",5,"Осака","Замок Хидэёси в золотом парке","9:00–17:00","600 йен","2,5 часа","Метро Tanimachi 4-chome","Закат с подсветкой","Смотровая на 8-м этаже: панорама Осаки","great"],
+["Дотонбори",0,"Осака","Неоновая гастрономическая улица","Круглосуточно","Бесплатно (еда по вкусу)","3 часа вечером","Метро Namba","Вечер","Вывеска Гlico man — обязательное фото","great"],
+["Святилище Хаконэ",3,"Хаконэ","Тории на воде озера Аси","6:00–17:00","Бесплатно","2 часа","Автобус или канатка от Хаконэ-Юмото","Рассвет","Со смотровой у пирса тории отражаются в воде","great"],
+["Онсэн Хаконэ",3,"Хаконэ","Горячие источники с видом на долину","9:00–21:00","От 2 000 йен","3 часа","Канатная дорога Hakone Ropeway","Вечер после гор","С татуировками берите частную купальню — бронируйте заранее","mid"],
+["Коясан",6,"Коя, Вакаяма","Монастырский город и крупнейшее кладбище Японии","Кладбище круглосуточно","Бесплатно","Полдня","Поезд Nankai из Осаки около 2 часов","Раннее утро в тумане","Ночёвка в храме с утренней службой — опыт на всю жизнь","mid"],
+["Миядзима",2,"Хиросима","«Плавающие» тории святилища Ицукусима","Остров круглосуточно","Бесплатно","Полдня","JR до Miyajimaguchi + паром 10 мин","Закат: тории на воде","Приливы меняют картину — проверьте расписание воды","mid"],
+["Химэдзи",6,"Химэдзи","Белоснежный замок-цапля, национальное сокровище","9:00–17:00","1 000 йен","3 часа","JR из Осаки около 1 часа","Весна: сакура у белых стен","К подъёму по замку очередь: приезжайте к открытию","mid"],
+["Гион вечером",1,"Киото","Квартал гейш, фонари и деревянные домики","Круглосуточно","Бесплатно","2 часа","Автобус до Gion","Сумерки","Фотографировать гейш с тротуара можно, путь не преграждайте","mid"],
+["Кэнроку-эн",9,"Канадзава","Один из трёх великих садов Японии","7:00–18:00","320 йен","2 часа","Автобус от станции Kanazawa","Весна и осень — это два разных сада","Снежные зимние фонари Кэнроку-эн — отдельная легенда","mid"],
+["Исуйэн",3,"Нара","Японский сад с прудами и чайными домами","9:00–17:00","900 йен","1,5 часа","Пешком от Тодай-дзи","Осень: клёны","Тихий сад: здесь слышно собственные шаги","mid"],
+["Паром по озеру Аси",3,"Хаконэ","Круиз мимо торий и вулкана","9:00–17:00","1 160 йен","40 минут","Канатка до Togendai","Полдень","Корабли-«пираты» — забавно и фотогенично","mid"],
+["Бёдо-ин",2,"Удзи","Храм с 10-йеновой монеты, павильон Феникса","9:30–16:30","600 йен","1,5 часа","JR до Uji","Утро","В музее Хосокан — деревянные фениксы X века","mid"],
+["Арима-онсэн",7,"Кобэ","Древнейший источник с золотой и серебряной водой","8:00–21:00","От 850 йен","3 часа","Автобус или канатка из Кобэ","Вечер","Золотой и серебряный источники — попробуйте оба","mid"],
+["Аквариум Кайюкан",4,"Осака","Один из крупнейших аквариумов мира","10:00–20:00","2 700 йен","3 часа","Метро Osakako","Будний день","Центральный резервуар высотой 9 метров: акулы над головой","mid"],
+["Нисики-рынок",0,"Киото","«Кухня Киото»: 130 лавок и сто закусок","9:00–18:00","Бесплатно","2 часа","Метро Karasuma","Утро: всё свежее","Такояки и тамагояки прямо у прилавка","mid"],
+["Рассвет с вершины Фудзи",11,"Фудзи","Подъём в 4 утра и встреча солнца на 3776 м","Сезон июль–сентябрь","От 1 000 йен (проход)","Ночной подъём около 6 часов","Автобус до 5-й станции","Июль–сентябрь","Стартуйте в полночь: рассвет встречаете на вершине","rare"],
+["Сумо-турнир",0,"Токио / Осака","Бои с утра до вечера на арене Кокугикан","8:30–18:00","От 2 200 йен","Полдня","JR Ryogoku","Январь, май, сентябрь (Токио)","Бои сильнейших ближе к вечеру, но утренние бои живее","rare"],
+["Кайсэки-ужин",1,"Киото","Ужин высокой кухни из 10–12 подач","18:00–22:00","От 15 000 йен","3 часа","По бронированию","В ресторанах Гиона","Пожелания напишите заранее: меню собирают под вас","rare"],
+["Чайная церемония в Удзи",2,"Удзи","Родина зелёного чая, дом старшего мастера","10:00–16:00","От 3 000 йен","1,5 часа","JR до Uji","Любой сезон","Спросите о сортах матча: у Удзи их десятки","rare"],
+["Тихий час в Рёан-дзи",6,"Киото","Приватный визит в сад до открытия","С 7:00 по брони","От 5 000 йен","1 час","Автобус 59","Рассвет","Единственный способ увидеть сад в тишине и тумане","rare"],
+["Частный гид на день",4,"По маршруту","Персональный маршрут под вашу команду","По договорённости","От 30 000 йен за день","Весь день","От отеля","Любой","Гид с машиной экономит часы на пересадках","rare"],
+["Кимоно-прогулка по Гиону",1,"Киото","Примерка и день в кимоно","9:00–18:00","От 6 000 йен","3 часа","Метро Gion","Весна: сакура","Аренда на день: фотографируйтесь у храмов всё время","rare"],
+["Дзен-медитация в монастыре",3,"Киото","Утренняя практика с монахами","6:00–8:00","От 1 500 йен","2 часа","По брони","Рассвет","Приходите без телефона — так положено","rare"],
+["Рёкан с видом на Фудзи",11,"Хаконэ / Кавагути","Традиционная гостиница с ваннами под открытым небом","Заезд с 15:00","От 40 000 йен с ужином","Сутки","Автобус от станции","Осень: красные клёны","Ужин подают в номер — на вечер ничего не планируйте","rare"],
+["Восхождение на Кумано-кодо",8,"Вакаяма","Паломническая тропа тысячелетней давности","Круглосуточно","Бесплатно","От 2 часов до 3 дней","Поезд до Kii-Tanabe","Весна и осень","Отрезок Даймо-дзака — 2 часа и вся суть тропы","rare"],
+["Частная чайная церемония",2,"Киото","Церемония в традиционном доме на девятерых","По брони","От 8 000 йен с человека","2 часа","По брони","Утро","Мастер объясняет каждое движение: разговор без слов","rare"],
+["Гид-фотограф на день",0,"Киото / Токио","Личный фотограф для девятерых","9:00–19:00","От 25 000 йен","Весь день","От отеля","Рассвет у Фусми Инари","Фотографии с пустыми торий — только до 6 утра","rare"]
+];
+const CAT={great:"Великая святыня",mid:"Средний интерес",rare:"Раритет"};
+
+
+const T=[["Анна",0,"Организатор","36 лет. Держит бронь, билеты и всю логику группы.","Художественные выставки, планирование, катание на велосипеде","Обожает рамен и уличную еду, к кофе строго после обеда","Ровный темп, всё по расписанию","Увидеть рассвет над Фудзи в тишине","Нужны подтверждения броней на почту","Фусми Инари на рассвете, Сэнсо-дзи, Киёмидзу-дэра","Три рюкзака: документы, медицина, зарядки","Всегда берёт распечатанный план — на всякий случай"],
+["Дмитрий",4,"Фотограф","41 год. Снимает всю группу и ведёт видеодневник.","Фото и видео, дроны, архитектура","Неприхотлив в еде, но за качественным суши готов ехать за город","Быстрый, встаёт до рассвета","Снять тории Фусми Инари без людей","Штатив: обноски в храмах запрещены, спросите перед съёмкой","Тюрейто на рассвете, Арасияма, Нидзё-дзё","Камера, три объектива, штатив, запасные карты памяти","Планирует пересъёмки в дождь — у него на это всегда день"],
+["Марина",0,"Гурман","29 лет. Ответственная за все гастрономические открытия группы.","Кулинария, книжные магазины, аниме","Готова пробовать всё: от кайсэки до конбини-онигири","Средний темп, любит длинные обеды","Собрать список из 24 заведений и пройти минимум половину","Вегетарианские рестораны ищет заранее, ищет Places с меню","Нисики-рынок, Дотонбори, кайсэки в Гионе","Тетрадь с адресами, переводчик меню, термос","Держит в группе счёт по десертам: матча — её юрисдикция"],
+["Ольга",7,"Душа группы","63 года. Заряжает всех и следит, чтобы никто не отставал.","Садоводство, хор, письма открытками","Любит супы и лапшу, к острой еде осторожна","Медленный темп, обязательны скамейки и отдых","Прогулка по саду Рёан-дзи без спешки","Колени требуют лифты и канатки — выбирайте маршруты с подъёмниками","Сады Исуйэн и Кэнроку-эн, чайная церемония","Трость, термос, плед для пикников у храмов","На скамейках знает все лучшие виды"],
+["Сергей",9,"Историк и поезда","58 лет. Читает лекции между станциями и одержим железной дорогой.","История Японии, модели поездов, живопись","Любит тэмпура и карэрайсу, к сладкому равнодушен","Неспешный, но выносливый на подъёмы","Проехать поезда Эносима и канатку Хаконэ в один день","Синтоистские правила этикета: в храмах снимайте обувь","Тосёгу, Нидзё-дзё, Мэйдзи-дзингу","Путеводитель 1978 года и блокнот заметок","Умеет объяснять каждую фигуру на стенах храмов"],
+["Аня",8,"Младший по возрасту, старший по энергии","16 лет. Заводила и переводчик мемов группы.","Аниме, рисунок, олени Нары","Мороженое матча — официальная диета группы","Быстрый темп, бесконечный запас сил","Накормить оленей сиками и не потерять ни одного пакета","Помните: олени бодаются за крекеры — держите крепче","Парк Нара, кроссинг Сибуя, аквариум Кайюкан","Альбом для скетчей, солнцезащитные очки, рюкзак","Ведёт скетчбук путешествия: один рисунок в день"],
+["Софья",10,"Вегетарианка и музеи","31 год. Планирует музейные дни и следит за меню.","Музеи, йога, студия Гибли","Вегетарианка: ищет шодзин-рёри (монастырскую кухню)","Ровный темп, любит утренние тренировки","Билеты в музей Гибли — их разбирают заранее","Продажа билетов Гибли открывается на 10-е число месяца — не проспите","Бёдо-ин, Гинкаку-дзи, музей Гибли","Полотенца для онсэна, мулы для храмов","Заранее подписана на рассылку музея Гибли"],
+["Игорь",5,"Техник и штурман","38 лет. Настроит всё: от роутеров до маршрутов транспорта.","Электроника, игры, JR-проездные","Любит карри и гёдза, к утреннему рису равнодушен","Быстрый, ненавидит ожидание","Собрать идеальный порядок пересадок без опозданий","Suica пополняет за всех: групповые очереди исчезают","Токийская башня, замок Осаки, Кайюкан","Пауэрбанк, переходник 100 В, запасные кабели","Держит приложение Hyperdia открытым на телефоне"],
+["Даша",2,"Вечерний редактор","27 лет. Пишет дневник поездки и следит за бюджетом.","Литература, подкасты, манга","Любит оден и рамен, урамаки не признаёт","Средний темп, вечерние прогулки","Съесть лучший вечерний рамен в каждом городе","Не любит рано вставать: рассветные точки отдаёт другим","Дотонбори, Гион, Нисики-рынок","Планшет, наушники, водонепроницаемая накидка","Ведёт общий счёт группы — при ней все чеки сохраняются"]
+];
+
+const R=[["День 1 · Токио","Прилёт, заселение, вечерний Сэнсо-дзи и Накамисэ. Сибуя после ужина — первый переход на толпу."],
+["День 2 · Камакура","Утренним поездом Enoden: Котоку-ин, Хасэ-дэра, закат над заливом. Вечером — обратно в Токио."],
+["День 3 · Фудзи и Хаконэ","Переезд к Фудзи: пагода Тюрейто, озеро Кавагути, паром по Аси, онсэн на закате."],
+["День 4 · Киото, часть первая","Синкансэн в Киото. Фусми Инари в полдень, Кинкаку-дзи к закату, вечерний Гион."],
+["День 5 · Киото, часть вторая","Киёмидзу-дэра утром, Арасияма и Тэнрю-дзи днём, Нисики-рынок — гастрономический финал."],
+["День 6 · Нара и Осака","Тодай-дзи и олени Касуга Тайся до обеда, замок Осаки и Дотонбори — вечером."],
+["День 7 · Никко и вылет","Тосёгу с утра (для тех, у кого вылет вечером) или свободное утро в Токио и трансфер в аэропорт."]];
+const CHECK=["Загранпаспорта (срок действия 6+ месяцев)","Виза и бронь отелей распечатаны","Страховки группы","Наличные в йенах (карты не везде)","Suica-карты на каждого","Рюкзаки для дневных вылазок","Адаптер 100 В (плоские вилки)","Аптечка и личные лекарства","Офлайн-карты и переводчик","Удобные кроссовки — 15 км в день","Тёплый слой для рассвета на Фудзи","Полотенца для онсэна"];
+
+
+
+/* ================= ВЕРСИИ ПЛАНОВ ================= */
+const PLANS=[
+['hanami','Ханами','0 ₽/мес','p0','Первые 15 мест','Сэнсо-дзи, Мэйдзи-дзингу, Токийская башня, Сибуя, Уэно, Котоку-ин, Хасэ-дэра, Тюрейто, Кавагути, Инари, Кинкаку-дзи, Киёмидзу-дэра, Гинкаку-дзи, Рёан-дзи, Арасияма'],
+['premium','Премиум','300 ₽/мес','p1','30 мест','Все первые 30: добавляются Нидзё-дзё, Тэнрю-дзи, Тодай-дзи, Касуга Тайся, парк Нара, Тосёгу, замок Осаки, Дотонбори, Хаконэ и онсэн'],
+['imperial','Империал','600 ₽/мес','p2','45 мест + калькулятор','Первые 45 + калькулятор бюджета: Коясан, Миядзима, Химэдзи, Гион вечером, Кэнроку-эн, Исуйэн, озеро Аси, Бёдо-ин, Арима, Кайюкан, Нисики и первые раритеты'],
+['turbo','Турбо','1000 ₽/мес','p3','Всё из всех планов','Все 48 мест, включая последние 3 раритета только здесь. Плюс: 104 точки света, погодный помощник, паспорт, рулетка, отсчёт и живая аура']
+];
+const PRICE={hanami:0,premium:300,imperial:600,turbo:1000};
+
+/* ================= ПОГОДА ПО МЕСЯЦАМ ================= */
+const MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const WEATHER=[
+{t:'−2…+10 °C',info:'Самый холодный и самый ясный месяц. На севере и у Фудзи снег, в Токио и Киото сухо и солнечно. Вид на Фудзи зимой — самый чистый.',items:['Термобельё на всех','Пуховик или дутая куртка','Перчатки и шарф','Крем от обветривания','Кроссовки с протектором','Термос для рассветов']},
+{t:'−1…+11 °C',info:'Холодно, но в Юки Мацури в Саппоро — ледяные дворцы. Снег держится в Тохоку и у Фудзи, юг уже мягкий.',items:['Тёплый средний слой','Пуховик','Шапка и шарф','Водонепроницаемая обувь','Лосьон для лица','Портативная грелка']},
+{t:'+7…+15 °C',info:'Ветер и переменная облачность. Распускаются сливы, до сакуры ещё пара недель. Ветряный Тохоку обманчиво прохладен.',items:['Лёгкая куртка','Ветровка','Зонт от дождя','Свитер на вечер','Головной убор от ветра','Крем SPF 15']},
+{t:'+10…+19 °C',info:'Сезон сакуры: пик цветения в Токио, Киото и Осаке. Ла-софия (пыльца) в воздухе — аллергикам очки и маска.',items:['Лёгкая куртка','Зонт-трость','Очки от пыльцы','Солнцезащитный крем','Удобные кроссовки для ханами','Лёгкий шарф']},
+{t:'+15…+24 °C',info:'Ясный и мягкий месяц — лучший для гор и маршрутов. Зелёный Кумано-кодо, тёплые ночи в Киото.',items:['Футболки и лёгкий низ','Крем SPF 30','Дождевик-невидимка','Свитер для ночных подъёмов','Панама или кепи','Термос для воды']},
+{t:'+19…+27 °C',info:'Сезон дождей: ливни по 2–3 часа, влажно. Зато тории и сады в тумане — и толп меньше.',items:['Дождевик на всех','Зонт прозрачный','Непромокаемая обувь','Водонепроницаемые сумки','Быстросохнущая одежда','Запасные носки']},
+{t:'+23…+31 °C',info:'Жара и влажность. Прыгайте на побережья: Окинава, Идзу, Сето-Море. Фудзи открыта для восхождений.',items:['Лёгкая дышащая одежда','Шляпа или кепи','Крем SPF 50','Бутылка-фляга','Охлаждающие платки','Панамка для детей']},
+{t:'+24…+32 °C',info:'Самый жаркий месяц. Фейерверки и фестивали по всей стране. Старайтесь гулять утром и вечером.',items:['Тонкие футболки на каждый день','SPF 50 и панама','Охлаждающие полотенца','Электролиты и соль','Сандалии для конбини','Лёгкий дождевик']},
+{t:'+21…+28 °C',info:'Тайфунный сезон: 1–2 предупреждения за месяц. Когда проносится — воздух кристально чистый.',items:['Зонт-трость','Дождевик','Лёгкая куртка на вечер','Крем от солнца','Запасной план для музеев','Водостойкий чехол на телефон']},
+{t:'+15…+23 °C',info:'Аки (ясный сезон): сухо, стабильно, идеально для anywhere. Начинаются клёны на севере.',items:['Свитер или худи','Лёгкая куртка','Зонт на всякий случай','SPF 20','Кроссовки для дальних прогулок','Термос']},
+{t:'+9…+18 °C',info:'Момидзи: клёны Киото и Никко в огне. Ночи холодные, дни мягкие, воздух прозрачный.',items:['Средний слой','Куртка потеплее','Шарф для вечера','Тёплые носки','Крем для рук','Термос для рассветов']},
+{t:'+3…+13 °C',info:'Ранние сумерки и подсветка храмов. На Фудзи — первый снег, в Токио ещё мягко. Романтичный месяц для онсэнов.',items:['Куртка с капюшоном','Тёплый свитер','Перчатки и шарф','Термос','Лосьон от сухости','Тёплые носки']}
+];
+
+/* ================= 104 ТОЧКИ СВЕТА ================= */
+// [название, регион, рассвет, закат, совет]
+const SUN=[
+['Роппонги-хиллз','Токио','04:40','18:55','Городской рассвет: Токийская башня прямо в кадре'],
+['Токийская башня','Токио','04:45','18:50','Красный силуэт на розовом небе'],
+['Сибуя-сквер','Токио','04:50','18:45','Огни ещё горят на рассвете — пустой переход'],
+['Смотровая Правительства Токио','Токио','04:45','18:50','Фудзи видна на рассвете в ясный день'],
+['Одайба','Токио','04:50','18:40','Статуя Мира и мост Rainbow на закате'],
+['Парк Сумида','Токио','04:45','18:45','Река Сумида и Skytree на рассвете'],
+['Пагода Тюрейто','Фудзиёсида','04:30','18:20','Розовая Фудзи на рассвете — легендарный кадр'],
+['Озеро Кавагути','Фудзи','04:35','18:25','Зеркальное отражение в тихую погоду'],
+['Озеро Яманака','Фудзи','04:35','18:25','«Драконья голова» на закате'],
+['Парк Хокуо','Фудзи','04:35','18:20','Одинокая скамейка и вся Фудзи целиком'],
+['Хасэ-дэра','Камакура','04:45','18:35','Океан Сагами вспыхивает под смотровой'],
+['Остров Эносима','Камакура','04:45','18:35','Крутая лестница и закат над волнами'],
+['Озеро Аси','Хаконэ','04:40','18:30','Тории на воде отражают закатное небо'],
+['Долина Овакудани','Хаконэ','04:40','18:25','Дым над вулканом подсвечивается солнцем'],
+['Мост Синкё','Никко','04:40','18:10','Красный мост и первый свет над ущельем'],
+['Киёмидзу-дэра','Киото','04:45','18:35','Городские крыши внизу горят на закате'],
+['Кинкаку-дзи','Киото','04:50','18:30','Золотой павильон дублирует цвет неба'],
+['Башня Киото','Киото','04:50','18:40','Вид на станцию и городское море огней'],
+['Бамбук Арасиямы','Киото','04:45','18:30','Зелёный коридор в мягком свете'],
+['Река Камогава','Киото','04:50','18:40','Вечерние пары над водой и цапли'],
+['Гора Фусими-Инари','Киото','04:45','18:35','Тории на рассвете — совсем без людей'],
+['Гора Даймон-дзи','Киото','04:45','18:30','Панорама города с каменной лестницы'],
+['Касуга Тайся','Нара','04:45','18:25','Фонари загораются в сумерках'],
+['Гора Вакакуя','Нара','04:45','18:25','Сожжённая трава холма и закат над городом'],
+['Замок Осаки','Осака','04:55','18:50','Подсветка замка включается на закате'],
+['Дотонбори','Осака','05:00','19:00','Неон против неба — вечерний каньон огней'],
+['Башня Умэда','Осака','04:55','18:55','Панорама 360° в золотой час'],
+['Порт Осаки','Осака','04:55','18:55','Морской закат с колесом обозрения'],
+['Порт-тауэр Кобэ','Кобэ','04:55','18:50','Горы и гавань в одном кадре'],
+['Арима-онсэн','Кобэ','04:55','18:40','Пар от источников на вечернем свету'],
+['Кэнроку-эн','Канадзава','04:50','18:15','Сады подкрашиваются закатом'],
+['Порт Канадзавы','Канадзава','04:50','18:20','Море Японии тихо и медно-красное'],
+['Миядзима','Хиросима','04:50','18:35','Тории на воде в закатном огне'],
+['Башня Орбис','Хиросима','04:50','18:40','Панорама дельты Ота на закате'],
+['Мыс Манзамо','Окинава','05:10','19:20','Львиные шисы на скале против солнца'],
+['Мыс Занпа','Окинава','05:10','19:20','Лестница света на скалах'],
+['Острова Кэрама','Окинава','05:10','19:25','Закат с парома среди бирюзовой воды'],
+['Залив Наха','Окинава','05:05','19:20','Городские крыши и первые огни'],
+['Гора Моива','Саппоро','03:50','16:40','Смотровая над огнями снежного города'],
+['Башня JR Саппоро','Саппоро','03:55','16:45','Рассвет над зимней сеткой улиц'],
+['Озеро Тоя','Хоккайдо','03:55','16:45','Вулканический остров посреди воды'],
+['Мыс Соя','Хоккайдо','03:45','16:30','Крайний север Японии встречает солнце первым'],
+['Озеро Товада','Тохоку','04:10','17:10','Туман над водой — до первого солнца'],
+['Мацусима','Тохоку','04:10','17:10','Острова в закатной дымке: один из трёх видов'],
+['Башня Мидленд','Нагоя','04:50','18:35','Панорама индустриального города на закате'],
+['Порт Нагои','Нагоя','04:50','18:35','Морской горизонт и лёгкая дымка'],
+['Башня Фукуока','Кюсю','05:15','19:15','Залив Хаката в медном свете'],
+['Остров Айносима','Кюсю','05:15','19:15','Мост и закат — любимая пара города'],
+['Ущелье Такачи','Миядзаки','05:10','19:10','Водопад Минай в утреннем свете'],
+['Вулкан Асо','Кумамото','05:10','19:05','Кратерная равнина на рассвете'],
+['Мост Сэто','Сикоку','05:05','19:00','Морской мост против закатного солнца'],
+['Замок Мацуяма','Сикоку','05:05','18:55','Город внизу зажигается на закате'],
+['Остров Садо','Ниигата','04:30','18:00','Закат над морем Японии: ритмы барабанов кодо в вечернем воздухе'],
+['Мыс Дзогасаки','Идзу','04:40','18:30','Скалы и глубокая синь утра']
+];
+
+/* ================= ФОРТУНА (РУЛЕТКА) ================= */
+const FORTUNE=[['Вечерний Дотонбори на всех','🍜'],['Рассвет у торий Фусми Инари','⛩️'],['Онсэн-вечер для всей группы','♨️'],['Караоке до полуночи','🎤'],['День в Акихабаре','🕹️'],['Пикник с бэнто в парке','🍱'],['Случайная станция поезда','🚃'],['Матча-дегустация','🍵']];
+const WC=['#d9354a','#2b3a67','#c96f9e','#e8a53c','#00897b','#7c4dff','#d84315','#3b2f7e'];
+
+/* ================= СТУПЕНИ ПАСПОРТА ================= */
+const LVLS=[[0,'Новичок'],[10,'Изыскатель'],[20,'Самурай'],[30,'Даймё'],[40,'Сёгун']];
+
+/* ================= НАВИГАЦИОННЫЕ ХЕЛПЕРЫ ================= */
+function goPlans(){document.getElementById('plans').scrollIntoView({behavior:'smooth'})}
+function planSel(el){setPlan(el.dataset.p)}
+function auraBtn(el){auraManual=el.dataset.m;applyAura(el.dataset.m)}
+
+/* ================= АУРА ================= */
+const AURAS={
+ night:{n:'Ночь в Акихабаре',vars:{'--bg':'#241b4d','--card':'#2f2560','--ink':'#efe8ff','--muted':'#a89cc9'}},
+ dawn:{n:'Розовый рассвет',vars:{'--bg':'#fff0f3','--card':'#ffffff','--ink':'#40263a','--muted':'#8a5f74'}},
+ day:{n:'Дневной свет',vars:{'--bg':'#faf6ff','--card':'#ffffff','--ink':'#2b2340','--muted':'#8a80a3'}},
+ dusk:{n:'Янтарный закат',vars:{'--bg':'#fff3e0','--card':'#fffdf7','--ink':'#402a18','--muted':'#8a6f52'}}
+};
+
+/* ================= ХРАНИЛИЩЕ И АККАУНТЫ ================= */
+const store={
+ get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const AKEY=e=>'sd_acc_'+e.toLowerCase();
+let cur=store.get('sd_cur','');
+let acc=null;
+let plan='hanami',email='',edits={},checks={},stamps={},dep='',months=0;
+let catIdx={great:0,mid:0,rare:0};
+
+function hsh(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36)}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(e)}
+function loadState(){
+ if(cur){acc=store.get(AKEY(cur),null);
+  if(acc){plan=acc.plan||'hanami';email=cur;edits=acc.edits||{};checks=acc.checks||{};stamps=acc.stamps||{};dep=acc.dep||'';months=acc.months||0;return}}
+ acc=null;plan='hanami';email='';edits=store.get('sd_edits',{});checks=store.get('sd_checks',{});stamps={};dep='';months=0;
+}
+function saveAll(){
+ if(acc){acc.edits=edits;acc.checks=checks;acc.plan=plan;acc.months=months;acc.stamps=stamps;acc.dep=dep;store.set(AKEY(cur),acc)}
+ else{store.set('sd_edits',edits);store.set('sd_checks',checks)}
+}
+function showMsg(id,text,ok){const el=document.getElementById(id);el.textContent=text;el.className='authmsg '+(ok?'ok':'err')}
+function register(){
+ const e=document.getElementById('rmail').value.trim().toLowerCase();
+ const p=document.getElementById('rpass').value,p2=document.getElementById('rpass2').value;
+ if(document.getElementById('rhoney').value){showMsg('rmsg','Хм, роботы тут не гости');newCap('r');return}
+ if(!document.getElementById('rhuman').checked){showMsg('rmsg','Подтвердите: я не робот — я путник');return}
+ if(parseInt(document.getElementById('rcap').value,10)!==capR){showMsg('rmsg','Капча неверна — решите пример заново');newCap('r');return}
+ if(!validEmail(e)){showMsg('rmsg','Нужна настоящая почта в формате имя@домен.зона');return}
+ if(p.length<6){showMsg('rmsg','Пароль от 6 символов');return}
+ if(p!==p2){showMsg('rmsg','Пароли не совпадают');return}
+ if(store.get(AKEY(e),null)){showMsg('rmsg','Аккаунт с такой почтой уже есть — войдите справа');return}
+ acc={p:hsh(p),plan:'hanami',months:0,edits:edits,checks:checks,stamps:{},dep:''};
+ store.set(AKEY(e),acc);cur=e;store.set('sd_cur',e);
+ email=e;plan='hanami';stamps={};dep='';months=0;
+ newCap('r');showMsg('rmsg','Аккаунт создан! План выбран.',true);
+ refresh();
+}
+function login(){
+ const e=document.getElementById('lmail').value.trim().toLowerCase();
+ const p=document.getElementById('lpass').value;
+ if(document.getElementById('lhoney').value){showMsg('lmsg','Хм, роботы тут не гости');newCap('l');return}
+ if(!document.getElementById('lhuman').checked){showMsg('lmsg','Подтвердите: я не робот — я путник');return}
+ if(parseInt(document.getElementById('lcap').value,10)!==capL){showMsg('lmsg','Капча неверна — решите пример заново');newCap('l');return}
+ if(!validEmail(e)){showMsg('lmsg','Нужна настоящая почта в формате имя@домен.зона');return}
+ const a=store.get(AKEY(e),null);
+ if(!a){showMsg('lmsg','Аккаунт не найден — зарегистрируйтесь слева');return}
+ if(a.p!==hsh(p)){showMsg('lmsg','Неверный пароль');return}
+ cur=e;store.set('sd_cur',e);
+ loadState();newCap('l');showMsg('lmsg','С возвращением! Всё ваше на месте.',true);
+ refresh();
+}
+function logout(){
+ cur='';store.set('sd_cur','');
+ loadState();refresh();
+ document.getElementById('auth').scrollIntoView({behavior:'smooth'});
+}
+function authHint(){
+ showMsg('lmsg','Сначала войдите или создайте аккаунт — без настоящей почты план не переключить');
+ document.getElementById('auth').scrollIntoView({behavior:'smooth'});
+}
+function setPlan(p){
+ if(!acc){authHint();return}
+ plan=p;months=p==='hanami'?0:(acc.months||1);
+ saveAll();refresh();
+ document.getElementById('plans').scrollIntoView({behavior:'smooth'});
+}
+function planLabel(p){return p==='hanami'?'Ханами':p==='premium'?'Премиум':p==='imperial'?'Империал':'Турбо'}
+function isOpen(i){if(plan==='turbo')return true;if(plan==='imperial')return i<45;if(plan==='premium')return i<30;return i<15}
+
+/* ================= РЕНДЕР ================= */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function keyOf(k){return 'e_'+k}
+function valOf(k,d){return edits[k]!==undefined?edits[k]:d}
+function bindEdits(scope){
+ scope.querySelectorAll('[contenteditable]').forEach(el=>{
+  el.addEventListener('input',()=>{edits[el.dataset.key]=el.textContent;saveAll()});
+ });
+}
+function renderPlaces(){
+ const q=(document.getElementById('q').value||'').toLowerCase();
+ const g=document.getElementById('placesgrid');g.innerHTML='';
+ S.forEach((row,i)=>{
+  const [name,gr,city,what,hours,price,time,transport,best,tip,cat]=row;
+  if(q&&!( (name+' '+city+' '+what+' '+CAT[cat]).toLowerCase().includes(q) ))return;
+  const open=isOpen(i);
+  const card=document.createElement('div');card.className='pcard';
+  let body='';
+  FIELDS.forEach((f,fi)=>{
+   const v=[city,what,hours,price,time,transport,best,tip][fi];
+   const k=keyOf('p'+i+'_'+fi);
+   body+='<div class="fld"><b>'+f[1]+'</b><span'+(devMode?' contenteditable="true"':'')+' data-key="'+k+'">'+esc(valOf(k,v))+'</span></div>';
+  });
+  let hint='Подключите Премиум (30 мест)';
+  if(i>=15&&i<30)hint='Подключите Премиум';
+  if(i>=30&&i<45)hint='Подключите Империал';
+  if(i>=45)hint='Последние 3 места — только на Турбо';
+  card.innerHTML='<div class="phead g'+gr+'"><span class="cat">'+CAT[cat]+'</span><h3'+(devMode?' contenteditable="true" data-key="'+keyOf('p'+i+'_name')+'"':'')+'>'+esc(valOf(keyOf('p'+i+'_name'),name))+'</h3></div><div class="pbody'+(open?'':' locked')+'">'+body+'</div>'+(open?'':'<div class="lockcover"><div class="em">🔒</div><div><b>Закрыто на плане «'+planLabel(plan)+'»</b><br>'+hint+'</div><button onclick="goPlans()">К планам</button></div>');
+  g.appendChild(card);
+ });
+ bindEdits(g);
+}
+function renderTeam(){
+ const g=document.getElementById('teamgrid');g.innerHTML='';
+ T.forEach((m,i)=>{
+  const [name,gr,role,age,hobby,cuisine,pace,dream,wish,must,pack,note]=m;
+  const labels=['Возраст и роль','Увлечения','Кухня и вкусы','Темп и форма','Мечта поездки','Особые пожелания','Обязательные места','Что берёт с собой','Заметка'];
+  const vals=[age,hobby,cuisine,pace,dream,wish,must,pack,note];
+  const card=document.createElement('div');card.className='member';
+  let body='';
+  labels.forEach((lab,fi)=>{
+   const k=keyOf('t'+i+'_'+fi);
+   body+='<div class="fld"><b>'+lab+'</b><span contenteditable="true" data-key="'+k+'">'+esc(valOf(k,vals[fi]))+'</span></div>';
+  });
+  card.innerHTML='<div class="mhead g'+gr+'"><div class="avatar">'+esc(valOf(keyOf('t'+i+'_name'),name)[0])+'</div><div><h3'+(devMode?' contenteditable="true" data-key="'+keyOf('t'+i+'_name')+'"':'')+'>'+esc(valOf(keyOf('t'+i+'_name'),name))+'</h3><div class="role">'+esc(role)+'</div></div></div><div class="mbody">'+body+'</div>';
+  g.appendChild(card);
+ });
+ bindEdits(g);
+}
+function resetTeam(){edits=Object.fromEntries(Object.entries(edits).filter(([k])=>!k.startsWith('e_t')));saveAll();renderTeam()}
+function resetPlaces(){edits=Object.fromEntries(Object.entries(edits).filter(([k])=>!k.startsWith('e_p')));saveAll();renderPlaces()}
+
+function renderRoute(){
+ const box=document.getElementById('routebox');box.innerHTML='';
+ R.forEach(d=>{const el=document.createElement('div');el.className='day';el.innerHTML='<h3>'+d[0]+'</h3><p>'+d[1]+'</p>';box.appendChild(el)});
+}
+function renderChecks(){
+ const box=document.getElementById('checksbox');box.innerHTML='';
+ CHECK.forEach((c,i)=>{
+  const lab=document.createElement('label');
+  lab.innerHTML='<input type="checkbox" '+(checks[i]?'checked':'')+'><span>'+esc(c)+'</span>';
+  lab.querySelector('input').addEventListener('change',e=>{checks[i]=e.target.checked;saveAll()});
+  box.appendChild(lab);
+ });
+}
+function renderPlans(){
+ const g=document.getElementById('plangrid');g.innerHTML='';
+ PLANS.forEach(p=>{
+  const [id,nm,cost,cls,feat,desc]=p;
+  const card=document.createElement('div');card.className='plan '+cls+(plan===id?' onplan':'');
+  card.innerHTML=(id==='turbo'?'<span class="hit">Хит</span>':'')+'<h3>'+nm+'</h3><div class="price">'+cost+'</div><ul><li>'+feat+'</li><li>'+desc+'</li></ul><button onclick="planSel(this)" data-p="'+id+'">'+(plan===id?'Текущий план':'Подключить')+'</button>';
+  g.appendChild(card);
+ });
+ document.getElementById('plannote').textContent=acc?('Подписка за аккаунтом '+email+' сохраняется: вышли и вошли — план на месте'):'План переключается только после входа: без настоящей почты подписку не сохранить';
+}
+
+/* ================= ПОГОДА ================= */
+function renderWeather(){
+ const inp=document.getElementById('wxdate');
+ if(dep)inp.value=dep;
+ if(!dep){document.getElementById('wxtemp').textContent='Выберите дату';document.getElementById('wxinfo').textContent='Сайт подберёт месяц, погоду и список вещей автоматически.';document.getElementById('wxchips').innerHTML='';document.getElementById('wxdays').textContent='';return}
+ dep=inp.value;saveAll();
+ const d=new Date(dep+'T12:00:00');
+ if(isNaN(d)){return}
+ const m=d.getMonth(),w=WEATHER[m];
+ document.getElementById('wxtemp').textContent=MN[m]+' · '+w.t;
+ document.getElementById('wxinfo').textContent=w.info;
+ document.getElementById('wxchips').innerHTML=w.items.map(x=>'<span class="chip">'+esc(x)+'</span>').join('');
+ const diff=Math.ceil((d-new Date())/86400000);
+ document.getElementById('wxdays').textContent=diff>0?('До вылета: '+diff+' дн.'):('Вылет был: '+Math.abs(diff)+' дн. назад');
+}
+
+/* ================= ТОЧКИ СВЕТА ================= */
+function renderSun(){
+ const g=document.getElementById('sungrid');
+ g.innerHTML=SUN.map(s=>'<div class="suncard"><h4>'+esc(s[0])+'</h4><div class="reg">'+esc(s[1])+'</div><div class="sunrow"><span>🌅 рассвет '+s[2]+'</span><span>🌇 закат '+s[3]+'</span></div><div class="suntip">'+esc(s[4])+'</div></div>').join('');
+}
+
+/* ================= ПАСПОРТ ================= */
+function stampCount(){return Object.values(stamps).filter(Boolean).length}
+function renderPassport(){
+ const g=document.getElementById('stampgrid');g.innerHTML='';
+ S.forEach((row,i)=>{
+  const on=!!stamps['p'+i];
+  const el=document.createElement('div');
+  el.className='stamp'+(on?' on':'');
+  el.textContent=(on?'✅ ':'')+row[0];
+  el.onclick=()=>{stamps['p'+i]=!stamps['p'+i];saveAll();renderPassport()};
+  g.appendChild(el);
+ });
+ const n=stampCount();
+ let lvl='Новичок',next='';
+ for(let i=LVLS.length-1;i>=0;i--){if(n>=LVLS[i][0]){lvl=LVLS[i][1];break}}
+ for(let i=0;i<LVLS.length;i++){if(n<LVLS[i][0]){next=' · до «'+LVLS[i][1]+'» осталось '+(LVLS[i][0]-n)+' мест';break}}
+ document.getElementById('passlvl').textContent='Отмечено мест: '+n+' из 48 · Уровень: '+lvl+next;
+ document.getElementById('passlvls').innerHTML=LVLS.map(l=>'<span'+(l[1]===lvl?' class="cur"':'')+'>'+l[0]+'+ · '+l[1]+'</span>').join('');
+}
+
+/* ================= РУЛЕТКА ================= */
+let wRot=0,wSpin=false;
+function drawWheel(){
+ const c=document.getElementById('wheel'),x=c.getContext('2d');
+ x.clearRect(0,0,340,340);
+ const cx=170,cy=170,r=150,seg=2*Math.PI/FORTUNE.length;
+ FORTUNE.forEach((f,i)=>{
+  const a=wRot+i*seg;
+  x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,r,a,a+seg);x.closePath();
+  x.fillStyle=WC[i];x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+  const mid=a+seg/2;
+  x.save();x.translate(cx+Math.cos(mid)*r*0.62,cy+Math.sin(mid)*r*0.62);
+  x.fillStyle='#fff';x.font='bold 13px Arial';x.textAlign='center';
+  x.fillText(f[1],0,-6);x.fillText(f[0].split(' ')[0],0,10);
+  x.restore();
+ });
+ x.beginPath();x.arc(cx,cy,26,0,7);x.fillStyle='#fff';x.fill();
+ x.beginPath();x.moveTo(cx-12,-8+cy-r-10);x.lineTo(cx+12,-8+cy-r-10);x.lineTo(cx,cy-r+12);x.closePath();
+ x.fillStyle='#2b2340';x.fill();
+}
+function spinWheel(){
+ if(wSpin)return;wSpin=true;
+ let v=0.32+Math.random()*0.22;
+ function frame(){
+  wRot+=v;v*=0.986;
+  if(v>0.003){drawWheel();requestAnimationFrame(frame)}
+  else{
+   wSpin=false;
+   const seg=2*Math.PI/FORTUNE.length;
+   idx=(Math.floor((((Math.PI*1.5-wRot)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/seg))%FORTUNE.length;
+   const f=FORTUNE[idx];
+   document.getElementById('wheelres').textContent=f[1]+' '+f[0];
+   acc.fortune=(acc.fortune||[]).slice(-4);acc.fortune.push(f[1]);saveAll();
+   document.getElementById('wheelhist').innerHTML='Недавно выпадало: '+acc.fortune.map(esc).join(' · ');
+  }
+ }
+ requestAnimationFrame(frame);
+}
+
+/* ================= ОТСЧЁТ ================= */
+function setDepart(){
+ dep=document.getElementById('cdinput').value;saveAll();
+ renderWeather();tickCount();
+}
+function tickCount(){
+ const g=document.getElementById('cddigits');
+ if(!dep){g.innerHTML='';document.getElementById('cddate').textContent='Укажите дату и время вылета';document.getElementById('cdgone').classList.add('hidden');return}
+ document.getElementById('cdinput').value=dep;
+ const d=new Date(dep);
+ if(isNaN(d)){document.getElementById('cddate').textContent='Дата не распознана';return}
+ document.getElementById('cddate').textContent='Вылет: '+d.toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+ let diff=d-new Date();
+ if(diff<=0){g.innerHTML='';document.getElementById('cdgone').classList.remove('hidden');return}
+ document.getElementById('cdgone').classList.add('hidden');
+ const dd=Math.floor(diff/86400000);diff-=dd*86400000;
+ const hh=Math.floor(diff/3600000);diff-=hh*3600000;
+ const mm=Math.floor(diff/60000);diff-=mm*60000;
+ const ss=Math.floor(diff/1000);
+ g.innerHTML=[[dd,'дней'],[hh,'часов'],[mm,'минут'],[ss,'секунд']].map(x=>'<div class="dig"><div class="n">'+x[0]+'</div><div class="t">'+x[1]+'</div></div>').join('');
+}
+
+/* ================= НАВИГАЦИОННЫЕ ХЕЛПЕРЫ ================= */
+function goPlans(){document.getElementById('plans').scrollIntoView({behavior:'smooth'})}
+function planSel(el){setPlan(el.dataset.p)}
+function auraBtn(el){auraManual=el.dataset.m;applyAura(el.dataset.m)}
+
+/* ================= АУРА ================= */
+let auraManual=null;
+function applyAura(mode){
+ const a=AURAS[mode];
+ Object.keys(a.vars).forEach(k=>document.documentElement.style.setProperty(k,a.vars[k]));
+ document.getElementById('auramode').textContent='Сейчас: '+a.n;
+ document.querySelectorAll('.aurabtns button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+}
+function auraByHour(){
+ const h=new Date().getHours();
+ return h<5?'night':h<9?'dawn':h<17?'day':h<22?'dusk':'night';
+}
+function renderAuraBtns(){
+ const g=document.getElementById('aurabtns');
+ g.innerHTML=['night','dawn','day','dusk'].map(m=>'<button class="'+m+'" data-m="'+m+'" onclick="auraBtn(this)">'+AURAS[m].n+'</button>').join('');
+ applyAura(auraManual||auraByHour());
+}
+setInterval(()=>{if(!auraManual)applyAura(auraByHour())},60000);
+
+/* ================= КАЛЬКУЛЯТОР ================= */
+const COLS=[['Перелёт','#7c4dff'],['Отель','#ff7a9c'],['Еда','#e8a53c'],['Транспорт','#00897b'],['Впечатления','#3b2f7e'],['Подписка','#d84315']];
+const ST={people:9,nights:6};
+function stepper(f,d){
+ if(f==='people')ST.people=Math.max(1,Math.min(99,ST.people+d));
+ if(f==='nights')ST.nights=Math.max(1,Math.min(30,ST.nights+d));
+ if(f==='months'){months=Math.max(0,Math.min(12,months+d));saveAll();document.getElementById('vmonths').textContent=months}
+ else{document.getElementById('v'+f).textContent=ST[f]}
+ calcNow();
+}
+function fmt(n){return n.toLocaleString('ru-RU')}
+function calcNow(){
+ const g=id=>+document.getElementById(id).value;
+ ['flights','hotel','food','transport','extras'].forEach(id=>{document.getElementById('l'+id).textContent=fmt(g(id))});
+ const people=ST.people,nights=ST.nights,rooms=Math.ceil(people/2);
+ const parts=[people*g('flights'),rooms*nights*g('hotel'),people*(nights+1)*g('food'),people*(nights+1)*g('transport'),people*g('extras'),PRICE[plan]*months*people];
+ const total=parts.reduce((a,b)=>a+b,0);
+ document.getElementById('total').textContent=fmt(total)+' ₽';
+ document.getElementById('perperson').textContent=fmt(Math.round(total/people))+' ₽ на человека · '+people+' чел, '+rooms+' номер(а)';
+ drawRing(parts);
+}
+function drawRing(parts){
+ const c=document.getElementById('ring'),x=c.getContext('2d');
+ x.clearRect(0,0,260,260);x.lineWidth=34;
+ let a=-Math.PI/2;const sum=parts.reduce((p,v)=>p+v,0)||1;
+ parts.forEach((v,i)=>{
+  const ang=v/sum*Math.PI*2;
+  x.beginPath();x.strokeStyle=COLS[i][1];x.arc(130,130,90,a,a+ang);x.stroke();a+=ang;
+ });
+ x.fillStyle='#2b2340';x.font='bold 15px Arial';x.textAlign='center';x.fillText('Бюджет',130,126);x.fillText('группы',130,146);
+ const lg=document.getElementById('legend');
+ lg.innerHTML=COLS.map((n,i)=>'<span><i class="dot" style="background:'+n[1]+'"></i>'+n[0]+'</span>').join('');
+}
+
+/* ================= ШАПКА / ОБЩЕЕ ОБНОВЛЕНИЕ ================= */
+function refresh(){
+ const b=document.getElementById('badge');
+ b.className='badge '+plan;b.textContent='План: '+planLabel(plan);
+ const ec=document.getElementById('emailchip');
+ if(acc){ec.classList.remove('hidden');document.getElementById('emailshort').textContent=email}
+ else ec.classList.add('hidden');
+ document.getElementById('authin').classList.toggle('hidden',!!acc);
+ document.getElementById('authout').classList.toggle('hidden',!acc);
+ if(acc){document.getElementById('whoEmail').textContent='✉ '+email;document.getElementById('whoPlan').textContent='План: '+planLabel(plan)+(months?' · '+months+' мес · '+fmt(PRICE[plan]*months)+' ₽ за период':'')}
+ const turbo=plan==='turbo',imp=plan==='imperial'||turbo;
+ ['wxlock','sunlock','passlock','wheellock','cdlock','auralock','omilock','senslock','phrlock','photolock','matlock','wallock'].forEach(id=>document.getElementById(id).classList.toggle('hidden',turbo));
+ ['omi','sens','phr','photo','mat','wal'].forEach(n=>{const w=document.getElementById(n+'wrap');if(w&&w.querySelector('.funbox'))w.querySelector('.funbox').classList.toggle('hidden',!turbo)});
+ document.getElementById('wxwrap').querySelector('.wxbox').classList.toggle('hidden',!turbo);
+ document.getElementById('sunwrap').querySelector('.suncards').classList.toggle('hidden',!turbo);
+ document.getElementById('passwrap').querySelector('.passport').classList.toggle('hidden',!turbo);
+ document.getElementById('wheelwrap').querySelector('.wheelwrap').classList.toggle('hidden',!turbo);
+ document.getElementById('cdwrap').querySelector('.countbox').classList.toggle('hidden',!turbo);
+ document.getElementById('aurawrap').querySelector('.aurabox').classList.toggle('hidden',!turbo);
+ document.getElementById('calclock').classList.toggle('hidden',imp);
+ document.getElementById('calcwrap').querySelector('.calcgrid').classList.toggle('hidden',!imp);
+ renderPlans();renderPlaces();
+ document.getElementById('vmonths').textContent=months;
+ if(turbo){renderSun();renderPassport();drawWheel();renderWeather();renderAuraBtns();renderPhotos()}
+ calcNow();
+}
+
+/* ================= САКУРА ================= */
+(function sakura(){
+ const f=document.getElementById('petalfield');
+ const cols=['#ffd1e3','#ffb7d0','#ffc9a8','#ffe8b0'];
+ for(let i=0;i<26;i++){
+  const p=document.createElement('span');p.className='petal';
+  const s=8+Math.random()*14;
+  p.style.cssText='left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+(s*0.8)+'px;background:'+cols[i%4]+';animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+(Math.random()*12)+'s';
+  f.appendChild(p);
+ }
+})();
+
+
+/* ================= КАПЧА ОТ БОТОВ ================= */
+let capR=0,capL=0;
+function newCap(s){
+ const a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9),q='Сколько будет '+a+' + '+b+'?';
+ if(s==='r'){capR=a+b;document.getElementById('capqr').textContent=q;document.getElementById('rcap').value='';document.getElementById('rhuman').checked=false}
+ else{capL=a+b;document.getElementById('capql').textContent=q;document.getElementById('lcap').value='';document.getElementById('lhuman').checked=false}
+}
+
+/* ================= РЕЖИМ РАЗРАБОТЧИКА (КОД 2720) ================= */
+let devMode=store.get('sd_dev',false);
+function askDev(){
+ const c=prompt('Код разработчика:');if(c===null)return;
+ if(c.trim()==='2720'){devMode=true;store.set('sd_dev',true);applyDev()}
+ else{devMode=false;store.set('sd_dev',false);applyDev();alert('Неверный код. Редактирование выключено.')}
+}
+function devOff(){devMode=false;store.set('sd_dev',false);applyDev()}
+function applyDev(){
+ renderPlaces();renderTeam();
+ const bar=document.getElementById('devbar');if(bar)bar.classList.toggle('hidden',!devMode);
+ const h=document.getElementById('htitle');
+ if(h){h.dataset.key='e_h_title';h.textContent=valOf('e_h_title','САКУРА-ДО');
+  if(devMode){h.setAttribute('contenteditable','true');h.oninput=function(){edits[h.dataset.key]=h.textContent;saveAll()}}
+  else h.removeAttribute('contenteditable');
+ }
+}
+
+/* ================= ОМИКУДЗИ ================= */
+const OMI=[
+ ['大吉','Дай-кити — великое счастье','Лучший жребий года: смелые планы исполнятся, дорога будет лёгкой'],
+ ['吉','Кити — счастье','Хороший день для решений: покупать билеты и звать друзей'],
+ ['中吉','Тю-кити — среднее счастье','Всё сложится, но не сразу: терпение — ваш союзник'],
+ ['小吉','Сё-кити — малое счастье','Небольшая радость ждёт за углом: заметите её — она умножится'],
+ ['凶','Кё — испытание','День требует осторожности: перепроверьте билеты и время']];
+let omiHist=[];
+function drawOmikuji(){
+ const r=OMI[Math.floor(Math.random()*OMI.length)];
+ omiHist.unshift(r[1]);omiHist=omiHist.slice(0,5);
+ document.getElementById('omikanji').textContent=r[0];
+ document.getElementById('ominame').textContent=r[1];
+ document.getElementById('omivish').textContent=r[2];
+ document.getElementById('omihist').textContent='Прошлые жребии: '+(omiHist.join(' · ')||'—');
+}
+
+/* ================= СИМУЛЯТОР СИНКАНСЭНА ================= */
+const SENS=[
+ ['Токио → Киото','Нозоми',285,450,'2:15'],
+ ['Токио → Нагоя','Нозоми',285,340,'1:40'],
+ ['Токио → Сэндай','Хаябуса',320,360,'1:30'],
+ ['Токио → Хиросима','Нозоми',285,890,'4:10'],
+ ['Киото → Фукуока','Мидзухо',285,830,'2:50']];
+let senT=null,senBusy=false;
+function renderSen(){
+ document.getElementById('senpick').innerHTML=SENS.map((s,i)=>'<button class="senchip" onclick="runSen('+i+')">'+esc(s[0])+'</button>').join('');
+}
+function runSen(i){
+ if(senBusy)return;senBusy=true;
+ const r=SENS[i],st=Date.now(),DUR=9000;
+ const hm=r[4].split(':'),tot=+hm[0]*60+ +hm[1];
+ clearInterval(senT);
+ senT=setInterval(()=>{
+  const f=Math.min((Date.now()-st)/DUR,1);
+  const k=f<0.25?f/0.25:(f>0.85?(1-f)/0.15:1);
+  const sp=r[2]*k,rem=Math.max(0,Math.round(tot*(1-f)));
+  document.getElementById('senneedle').style.transform='rotate('+(-120+240*sp/r[2])+'deg)';
+  document.getElementById('senspeedv').textContent=Math.round(sp)+' км/ч';
+  document.getElementById('seninfo').textContent=r[0]+' · '+r[1]+' · пройдено '+Math.round(r[3]*f)+' из '+r[3]+' км · в пути осталось '+Math.floor(rem/60)+' ч '+rem%60+' мин';
+  document.getElementById('senfill').style.width=Math.round(f*100)+'%';
+  if(f>=1){clearInterval(senT);senBusy=false;document.getElementById('seninfo').textContent=r[0]+' · прибываем! Поезд на платформе — приятного визита'}
+ },60);
+}
+
+/* ================= ГОВОРЯЩИЙ РАЗГОВОРНИК ================= */
+const PHR=[
+ ['こんにちは','коннитива','Здравствуйте'],
+ ['ありがとうございます','аригато годзаймас','Большое спасибо'],
+ ['すみません','сумимасэн','Извините / будьте добры'],
+ ['いくらですか','икура дэска','Сколько стоит?'],
+ ['駅はどこですか','эки ва доко дэска','Где вокзал?'],
+ ['トイレはどこですか','тойрэ ва доко дэска','Где туалет?'],
+ ['おいしいです','ойиси дэс','Очень вкусно'],
+ ['乾杯','кампай','За встречу! (тост)'],
+ ['がんばって','ганбаттэ','Удачи, держитесь!'],
+ ['わかりません','вакаримасэн','Я не понимаю'],
+ ['これをください','корэ о кудасай','Дайте мне вот это'],
+ ['助けてください','таскэтэ кудасай','Помогите, пожалуйста']];
+function renderPhr(){
+ document.getElementById('phrlist').innerHTML=PHR.map(p=>'<div class="phrrow"><div><div class="jp">'+p[0]+'</div><div class="tr">'+p[1]+'</div><div class="ru">'+p[2]+'</div></div><button class="wheelbtn small" onclick="sayPhrase(\''+p[0]+'\')">Сказать</button></div>').join('');
+}
+function sayPhrase(jp){
+ try{const u=new SpeechSynthesisUtterance(jp);u.lang='ja-JP';u.rate=0.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){alert('Ваш браузер не умеет говорить вслух — но фраза записана верно')}
+}
+
+/* ================= ФОТОМАРАФОН «12 КАДРОВ ЯПОНИИ» ================= */
+const PHOTOS=['Сакура крупным планом','Тории на аллее Фусми Инари','Олень в парке Нара','Чаша рамэна','Фудзи на рассвете','Синкансэн на перроне','Фонари квартала Гион','Дзэн-сад камней Рёандзи','Пагода Тюрейто и Фудзи','Вечерний Дотонбори','Масака-талисман из гатя-гона','Закат с Токийской башни'];
+function renderPhotos(){
+ const g=document.getElementById('phgrid');if(!g)return;
+ g.innerHTML='';
+ PHOTOS.forEach((p,i)=>{
+  const chip=document.createElement('button');
+  chip.className='phchip'+(checks['ph'+i]?' done':'');
+  chip.textContent=(checks['ph'+i]?'✓ ':'')+(i+1)+'. '+p;
+  chip.onclick=()=>{checks['ph'+i]=!checks['ph'+i];saveAll();renderPhotos()};
+  g.appendChild(chip);
+ });
+ const n=PHOTOS.filter((p,i)=>checks['ph'+i]).length;
+ document.getElementById('phfill').style.width=(n/12*100)+'%';
+ document.getElementById('phcnt').textContent=n+'/12';
+ document.getElementById('phtrophy').classList.toggle('hidden',n<12);
+}
+
+/* ================= КАЛЕНДАРЬ МАЦУРИ ================= */
+const MATSURI=[
+ ['Январь','Синсё-мацури, Тондо-мацури','Первые праздники года: костры на пляжах и молитвы о здоровье'],
+ ['Февраль','Сэцубун','Метание соевых бобов «демонам прочь» в храмах по всей стране'],
+ ['Март','Хинамацури','Праздник девочек: ярусы кукол в традиционных одеждах'],
+ ['Апрель','Ханами','Сезон сакуры: пикники под цветущими деревьями до самой ночи'],
+ ['Май','Кодомо-но хи','Детский день: карпы коинобори над улицами'],
+ ['Июнь','Санно-мацури','Шествие со свитками-сассха в Токио'],
+ ['Июль','Гион-мацури','Весь месяц в Киото: огромные яма-но паланкины и ночные ярмарки'],
+ ['Август','Небута, О-Бон','Гигантские светящиеся фонари Аомори и танцы бон-одори'],
+ ['Сентябрь','Цукими','Любование луной и осенние праздники урожая'],
+ ['Октябрь','Дзидай-мацури','Киото показывает парад костюмов всех эпох города'],
+ ['Ноябрь','Момидзи','Праздники кленовых листьев: красные аллеи и вечерняя подсветка'],
+ ['Декабрь','Осёгацу','108 ударов колокола 31 декабря — прощание с земными страстями']];
+function renderMatsuri(){
+ document.getElementById('matgrid').innerHTML=MATSURI.map(m=>'<div class="matrow"><b>'+m[0]+'</b><div><div class="mn">'+m[1]+'</div><div class="md">'+m[2]+'</div></div></div>').join('');
+}
+
+/* ================= КОШЕЛЁК ПУТЕШЕСТВЕННИКА ================= */
+function saveRate(){store.set('sd_rate',document.getElementById('wrate').value)}
+function setW(v){document.getElementById('wyen').value=v;cnvWallet('y')}
+function cnvWallet(side){
+ const rate=parseFloat(document.getElementById('wrate').value)||0;
+ if(side==='y'){const y=parseFloat(document.getElementById('wyen').value)||0;document.getElementById('wrub').value=Math.round(y*rate*100)/100}
+ else{const r=parseFloat(document.getElementById('wrub').value)||0;document.getElementById('wyen').value=rate?Math.round(r/rate):''}
+}
+function initWallet(){const r=store.get('sd_rate','');if(r)document.getElementById('wrate').value=r}
+
+
+newCap('r');newCap('l');loadState();applyDev();renderSen();renderPhr();renderMatsuri();initWallet();
+document.getElementById('q').addEventListener('input',renderPlaces);
+renderTeam();renderRoute();renderChecks();drawWheel();
+refresh();
+setInterval(tickCount,1000);
+</script>
+</body>
+</html>
